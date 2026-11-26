@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة اختبارات التربية الإسلامية — الصف الحادي عشر الأكاديمي (فصل 1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            emeraldBrand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+            },
+            goldBrand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          boxShadow: {
+            'card-glow': '0 14px 34px -10px rgba(5, 150, 105, 0.18), 0 4px 12px -4px rgba(217, 119, 6, 0.12)',
+            'gold-glow': '0 10px 25px -6px rgba(245, 158, 11, 0.35)',
+            'emerald-glow': '0 12px 26px -6px rgba(16, 185, 129, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.10) 0%, transparent 45%),
+        linear-gradient(180deg, #f4fbf8 0%, #fffdf7 52%, #f2f9ff 100%);
+      min-height: 100vh;
+    }
+    .dark body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.13) 0%, transparent 40%),
+        linear-gradient(180deg, #07131a 0%, #0b1922 55%, #071117 100%);
+    }
+    .glass-panel {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .option-circle {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .option-card:hover .option-circle {
+      transform: scale(1.07);
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.28s ease-out both;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(16, 185, 129, 0.06);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(5, 150, 105, 0.32);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(5, 150, 105, 0.52);
+    }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- شريط التنقل العلوي الملوّن -->
+  <header class="sticky top-0 z-40 glass-panel bg-white/85 dark:bg-slate-900/85 border-b border-emerald-200/70 dark:border-emerald-800/50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- شعار وهوية المنصة -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-amber-500 flex items-center justify-center text-white shadow-emerald-glow shrink-0">
+            <!-- أيقونة محراب وهلال تعليمي SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 6v12h12V9a6 6 0 0 0-6-6Z"></path>
+              <path d="M9 21v-5a3 3 0 0 1 6 0v5"></path>
+              <circle cx="12" cy="9" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-black bg-gradient-to-l from-emerald-800 via-teal-700 to-amber-600 dark:from-emerald-300 dark:via-teal-200 dark:to-amber-300 bg-clip-text text-transparent">
+                منصة التربية الإسلامية التفاعلية
+              </h1>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-100 to-yellow-100 text-amber-800 border border-amber-300/80 dark:from-amber-900/50 dark:to-yellow-900/40 dark:text-amber-300 dark:border-amber-700/60">
+                حادي عشر أكاديمي • فصل 1
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 font-semibold">
+              منهاج وزارة التربية والتعليم الأردنية (2025/2026) • 1,500 سؤال ضع دائرة
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل الرئيسية وتبديل النمط -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <nav class="flex items-center gap-1.5 bg-emerald-50/90 dark:bg-slate-800/90 p-1 rounded-2xl border border-emerald-200/80 dark:border-slate-700">
+            <button id="nav-setup" onclick="switchView('setup')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm">
+              <span>إعداد الاختبار</span>
+            </button>
+            <button id="nav-quiz" onclick="switchView('quiz')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/70">
+              <span>قاعة الاختبار</span>
+              <span id="activeQuizBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] bg-amber-400 text-slate-950 font-black">نشط</span>
+            </button>
+            <button id="nav-bank" onclick="switchView('bank')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/70">
+              <span>مستكشف البنك (1500)</span>
+            </button>
+            <button id="nav-records" onclick="switchView('records')" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/70">
+              <span>سجل النتائج</span>
+            </button>
+          </nav>
+
+          <button onclick="toggleTheme()" title="تبديل السمة اللونية" aria-label="تبديل السمة اللونية" class="p-2.5 rounded-2xl bg-gradient-to-br from-amber-100 to-emerald-100 hover:from-amber-200 hover:to-emerald-200 dark:from-slate-800 dark:to-slate-800 border border-amber-300/70 dark:border-slate-700 text-amber-800 dark:text-amber-300 transition shadow-sm">
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط الإشعارات والتنبيهات الملوّن (بديل أنيق عن alert) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] pointer-events-none">
+    <div id="toastInner" class="px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 bg-emerald-700 text-white border-emerald-500">
+      <span id="toastMessage">تم التحديث بنجاح</span>
+    </div>
+  </div>
+
+  <!-- الحاوية الرئيسية للتطبيق -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- بطاقات الإحصاءات العلوية الملوّنة -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
+      <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white shadow-emerald-glow relative overflow-hidden">
+        <div class="absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="text-xs font-bold text-emerald-100 mb-1">بنك الأسئلة المعتمد</div>
+        <div class="text-2xl sm:text-3xl font-black">1,500</div>
+        <div class="text-[11px] text-emerald-100/90 mt-1 font-semibold">سؤال ضع دائرة (أ، ب، ج، د)</div>
+      </div>
+
+      <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-amber-500 via-amber-600 to-orange-600 text-white shadow-gold-glow relative overflow-hidden">
+        <div class="absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="text-xs font-bold text-amber-100 mb-1">الوحدات الدراسية</div>
+        <div class="text-2xl sm:text-3xl font-black">4 وحدات</div>
+        <div class="text-[11px] text-amber-100/95 mt-1 font-semibold">24 درساً من الفصل الدراسي الأول</div>
+      </div>
+
+      <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-sky-600 via-cyan-700 to-teal-800 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="text-xs font-bold text-sky-100 mb-1">اختبارات منفّذة</div>
+        <div id="statAttemptsCount" class="text-2xl sm:text-3xl font-black">0</div>
+        <div class="text-[11px] text-sky-100/90 mt-1 font-semibold">محفوظة تلقائياً على جهازك</div>
+      </div>
+
+      <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-800 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -left-4 -bottom-4 w-24 h-24 rounded-full bg-white/10"></div>
+        <div class="text-xs font-bold text-violet-100 mb-1">متوسط الإتقان</div>
+        <div id="statAvgScore" class="text-2xl sm:text-3xl font-black">0%</div>
+        <div class="text-[11px] text-violet-100/90 mt-1 font-semibold">قياس التقدم عبر المحاولات</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 1. شاشة البداية وتخصيص الاختبار المرئية                               -->
+    <!-- ===================================================================== -->
+    <section id="view-setup" class="space-y-6 fade-in-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- لوحة تخصيص الاختبار الرئيسية (8 أعمدة) -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900/95 rounded-3xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-card-glow p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 dark:border-slate-800 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300 mb-2">
+                تخصيص مرن وسريع
+              </span>
+              <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                صمّم اختبارك التدريبي الآن
+              </h2>
+            </div>
+            <div id="availableCountPill" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-100 to-emerald-100 dark:from-amber-900/40 dark:to-emerald-900/40 border border-amber-300/80 dark:border-amber-700/60 text-xs sm:text-sm font-black text-emerald-900 dark:text-amber-200">
+              المتاح في الفلتر: 1,500 سؤال
+            </div>
+          </div>
+
+          <!-- اختيار الوحدة الدراسية عبر بطاقات ملوّنة تفاعلية -->
+          <div>
+            <label class="block text-sm font-extrabold text-slate-800 dark:text-slate-200 mb-3">
+              أولاً: اختر الوحدة الدراسية أو جميع الوحدات
+            </label>
+            <div id="unitCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- تُملأ ديناميكياً عبر JavaScript -->
+            </div>
+          </div>
+
+          <!-- اختيار الدرس المحدد -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lessonSelect" class="block text-sm font-extrabold text-slate-800 dark:text-slate-200 mb-2">
+                ثانياً: اختر الدرس (اختياري)
+              </label>
+              <select id="lessonSelect" onchange="onLessonFilterChange()" class="w-full rounded-2xl border-2 border-emerald-200 dark:border-slate-700 bg-emerald-50/40 dark:bg-slate-800 px-4 py-3 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition">
+                <option value="ALL">جميع دروس الوحدة المختارة</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="difficultySelect" class="block text-sm font-extrabold text-slate-800 dark:text-slate-200 mb-2">
+                ثالثاً: مستوى الصعوبة
+              </label>
+              <select id="difficultySelect" onchange="updateAvailableCountPreview()" class="w-full rounded-2xl border-2 border-amber-200 dark:border-slate-700 bg-amber-50/40 dark:bg-slate-800 px-4 py-3 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-amber-500 transition">
+                <option value="ALL">متوازن (سهل + متوسط + مهارات تفكير عليا)</option>
+                <option value="سهل">أساسي ومباشر</option>
+                <option value="متوسط">متوسط وتطبيقي</option>
+                <option value="متقدم">مهارات تفكير عليا واستنتاج</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- اختيار عدد الأسئلة (أزرار سريعة + رقم مخصص) -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <label class="text-sm font-extrabold text-slate-800 dark:text-slate-200">
+                رابعاً: عدد الأسئلة المطلوب اختبار النفس بها
+              </label>
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                يمكنك اختيار رقم جاهز أو إدخال أي رقم من 1 إلى 500
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 mb-3">
+              <button type="button" data-count="10" onclick="pickPresetCount(10)" class="preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer">10 أسئلة</button>
+              <button type="button" data-count="20" onclick="pickPresetCount(20)" class="preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer">20 سؤالاً</button>
+              <button type="button" data-count="30" onclick="pickPresetCount(30)" class="preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer">30 سؤالاً</button>
+              <button type="button" data-count="50" onclick="pickPresetCount(50)" class="preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer">50 سؤالاً</button>
+              <button type="button" data-count="100" onclick="pickPresetCount(100)" class="preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer">100 سؤال</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/80 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <label for="customQuestionCount" class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 shrink-0">
+                  عدد مخصص:
+                </label>
+                <input id="customQuestionCount" type="number" min="1" max="500" value="20" oninput="onCustomCountInput()" class="w-full rounded-xl border border-emerald-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3.5 py-2 text-sm font-black text-emerald-800 dark:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+
+              <!-- المؤقت الزمني الاختياري -->
+              <div class="flex items-center gap-3 bg-amber-50/70 dark:bg-amber-950/25 p-3 rounded-2xl border border-amber-200 dark:border-amber-800/50">
+                <label for="timerSelect" class="text-xs sm:text-sm font-extrabold text-amber-900 dark:text-amber-300 shrink-0">
+                  المؤقت الزمني:
+                </label>
+                <select id="timerSelect" class="w-full rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="0">بدون مؤقت (تدريب هادئ)</option>
+                  <option value="10">10 دقائق</option>
+                  <option value="15">15 دقيقة</option>
+                  <option value="20" selected>20 دقيقة</option>
+                  <option value="30">30 دقيقة</option>
+                  <option value="45">45 دقيقة</option>
+                  <option value="60">60 دقيقة</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- خيارات التغذية الراجعة والترتيب -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 cursor-pointer">
+              <input id="instantFeedbackToggle" type="checkbox" checked class="w-5 h-5 accent-emerald-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-emerald-950 dark:text-emerald-200">تغذية راجعة فورية بعد كل سؤال</div>
+                <div class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">إظهار التفسير والدليل الشرعي فور اختيار الدائرة</div>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/50 cursor-pointer">
+              <input id="shuffleOptionsToggle" type="checkbox" checked class="w-5 h-5 accent-sky-600 rounded" />
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-sky-950 dark:text-sky-200">خلط عشوائي للأسئلة والخيارات</div>
+                <div class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold">توزيع جديد للدوائر (أ، ب، ج، د) في كل محاولة</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- زر بدء الاختبار الكبير الملوّن -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <button type="button" onclick="startQuizSession()" class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base sm:text-lg shadow-emerald-glow transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+              </svg>
+              <span>ابدأ الاختبار الآن</span>
+            </button>
+
+            <button type="button" onclick="switchView('bank')" class="py-4 px-5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black text-sm shadow-gold-glow transition cursor-pointer">
+              تصفح الـ 1,500 سؤال
+            </button>
+          </div>
+        </div>
+
+        <!-- عمود جانبي: دليل الوحدات الأربع وآخر محاولة (4 أعمدة) -->
+        <div class="lg:col-span-4 space-y-5">
+          <!-- بطاقة ملخص المنهاج -->
+          <div class="bg-white dark:bg-slate-900/95 rounded-3xl border-2 border-amber-200/80 dark:border-amber-800/50 shadow-card-glow p-5">
+            <h3 class="text-base font-black text-amber-800 dark:text-amber-300 mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              محتوى الفصل الدراسي الأول
+            </h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                <div class="font-black text-emerald-900 dark:text-emerald-200">الوحدة 1: واعتصموا بحبل الله جميعاً</div>
+                <div class="text-slate-600 dark:text-slate-400 font-semibold mt-0.5">آل عمران (102-105)، اتقاء الشبهات، صور الضلال، كرامة الإنسان، الزواج، الجهاد.</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-sky-50/90 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50">
+                <div class="font-black text-sky-900 dark:text-sky-200">الوحدة 2: وجعلناكم شعوباً وقبائل لتعارفوا</div>
+                <div class="text-slate-600 dark:text-slate-400 font-semibold mt-0.5">خدمة القرآن، العزيمة والرخصة، معركة مؤتة، المحرمات من النساء، التعايش، حقوق المرأة.</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                <div class="font-black text-amber-900 dark:text-amber-200">الوحدة 3: وتعاونوا على البر والتقوى</div>
+                <div class="text-slate-600 dark:text-slate-400 font-semibold mt-0.5">آل عمران (169-174)، رضا الله تعالى، فتح مكة، حقوق الزوجين، تنظيم النسل، الأمن الغذائي، الوحدة الوطنية.</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-violet-50/90 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/50">
+                <div class="font-black text-violet-900 dark:text-violet-200">الوحدة 4: لتسكنوا إليها</div>
+                <div class="text-slate-600 dark:text-slate-400 font-semibold mt-0.5">سورة الروم (21-24)، مكانة السنة النبوية، مراعاة الأعراف، ومضامين السكينة والمودة.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة آخر نتيجة سريعة -->
+          <div id="latestAttemptSidebarCard" class="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-5 shadow-xl border border-emerald-700/50">
+            <div class="text-xs font-bold text-emerald-300 mb-1">آخر محاولة مسجلة</div>
+            <div id="sidebarLastAttemptBody" class="text-sm text-emerald-100/90 font-semibold leading-relaxed">
+              لم تقم بأي اختبار بعد. اختر إعداداتك واضغط «ابدأ الاختبار الآن» لتسجيل أول نتيجة.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. شاشة الاختبار التفاعلية (سؤال واحد + دوائر أ، ب، ج، د)           -->
+    <!-- ===================================================================== -->
+    <section id="view-quiz" class="hidden space-y-5 fade-in-up">
+      <!-- شريط حالة الاختبار والمؤقت -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-card-glow p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span id="quizProgressText" class="px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-black shadow-sm">
+              السؤال 1 من 20
+            </span>
+            <span id="quizAnsweredSummary" class="px-3 py-1.5 rounded-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-extrabold">
+              المجاب: 0
+            </span>
+            <span id="quizFlaggedSummary" class="px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-xs font-extrabold">
+              المؤجّل: 0
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div id="quizTimerBox" class="px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs sm:text-sm font-black flex items-center gap-1.5 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+              <span id="quizTimerDisplay">20:00</span>
+            </div>
+
+            <button type="button" onclick="finishQuizSession(false)" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 text-white text-xs sm:text-sm font-black shadow transition cursor-pointer">
+              إنهاء وتسليم الاختبار
+            </button>
+          </div>
+        </div>
+
+        <!-- شريط التقدم الملوّن -->
+        <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden p-0.5">
+          <div id="quizProgressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500 transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- شبكة مؤشر الأسئلة السريعة (مجاب / مؤجل / حالي) -->
+        <div id="questionNavigatorGrid" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+          <!-- تُملأ عبر JavaScript -->
+        </div>
+      </div>
+
+      <!-- بطاقة السؤال الحالي -->
+      <div id="activeQuestionCard" class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200/90 dark:border-emerald-800/70 shadow-card-glow p-5 sm:p-8 space-y-6">
+        <!-- معلومات الوحدة والدرس ومستوى الصعوبة -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qUnitBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              الوحدة الأولى
+            </span>
+            <span id="qLessonBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+              الدرس
+            </span>
+            <span id="qDiffBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+              متوسط
+            </span>
+          </div>
+
+          <button type="button" id="flagQuestionBtn" onclick="toggleFlagCurrentQuestion()" class="px-3.5 py-1.5 rounded-xl border-2 border-amber-300 dark:border-amber-700 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-black transition flex items-center gap-1.5 cursor-pointer">
+            <span>تأجيل للمراجعة</span>
+          </button>
+        </div>
+
+        <!-- نص السؤال -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-emerald-50/90 via-white to-amber-50/60 dark:from-emerald-950/35 dark:via-slate-900 dark:to-amber-950/20 border border-emerald-200/70 dark:border-emerald-800/50">
+          <div class="text-xs font-black text-emerald-700 dark:text-emerald-400 mb-1.5">اختر الإجابة الصحيحة بوضع دائرة على الخيار المناسب:</div>
+          <h3 id="questionText" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed">
+            نص السؤال
+          </h3>
+        </div>
+
+        <!-- خيارات ضع دائرة (أ، ب، ج، د) -->
+        <div id="optionsListContainer" class="grid grid-cols-1 gap-3">
+          <!-- تُملأ عبر JavaScript -->
+        </div>
+
+        <!-- صندوق التغذية الراجعة الفورية مع التفسير والدليل الشرعي -->
+        <div id="immediateFeedbackBox" class="hidden rounded-2xl border-2 p-4 sm:p-5 space-y-2.5 fade-in-up">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span id="feedbackStatusTitle" class="text-sm sm:text-base font-black"></span>
+            <span id="feedbackCorrectLetter" class="px-3 py-1 rounded-full text-xs font-black bg-white/80 dark:bg-slate-900/80"></span>
+          </div>
+          <p id="feedbackExplanationText" class="text-xs sm:text-sm font-bold leading-relaxed"></p>
+          <div id="feedbackEvidenceBox" class="hidden pt-2 border-t border-current/15 text-xs sm:text-sm font-extrabold">
+            <span class="opacity-80">الدليل الشرعي من الكتاب: </span>
+            <span id="feedbackEvidenceText"></span>
+          </div>
+        </div>
+
+        <!-- أزرار التنقل بين الأسئلة -->
+        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+          <button type="button" id="prevQuestionBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-xs sm:text-sm transition cursor-pointer">
+            السؤال السابق
+          </button>
+
+          <button type="button" id="nextOrFinishBtn" onclick="handlePrimaryNextAction()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm shadow-emerald-glow transition cursor-pointer">
+            السؤال التالي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. شاشة النتيجة وتقرير الأداء التفاعلي                               -->
+    <!-- ===================================================================== -->
+    <section id="view-result" class="hidden space-y-6 fade-in-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-amber-300/80 dark:border-amber-700/60 shadow-card-glow p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center lg:text-right">
+            <span id="resultBadgePill" class="inline-flex items-center px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 shadow-sm">
+              شارة التميز الشرعي
+            </span>
+            <h2 id="resultHeading" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+              أحسنت! نتيجة اختبارك جاهزة
+            </h2>
+            <p id="resultSubtext" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-bold">
+              تفصيل إجاباتك وتحليل الأداء حسب الوحدات والدروس.
+            </p>
+          </div>
+
+          <!-- دائرة النسبة المئوية الملوّنة -->
+          <div class="flex items-center gap-4">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-emerald-500 via-teal-600 to-amber-500 p-1.5 shadow-emerald-glow">
+              <div class="w-full h-full rounded-full bg-white dark:bg-slate-900 flex flex-col items-center justify-center">
+                <span id="resultPercentText" class="text-2xl sm:text-3xl font-black text-emerald-700 dark:text-emerald-400">0%</span>
+                <span id="resultFractionText" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">0 / 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ملخص الإجابات الصحيحة والخاطئة والمتروكة -->
+        <div class="grid grid-cols-3 gap-3 mt-6">
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/60 text-center">
+            <div class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">إجابات صحيحة</div>
+            <div id="resCorrectCount" class="text-xl sm:text-2xl font-black text-emerald-800 dark:text-emerald-200 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/60 text-center">
+            <div class="text-xs font-extrabold text-rose-700 dark:text-rose-300">إجابات خاطئة</div>
+            <div id="resWrongCount" class="text-xl sm:text-2xl font-black text-rose-800 dark:text-rose-200 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 text-center">
+            <div class="text-xs font-extrabold text-amber-700 dark:text-amber-300">غير مجابة</div>
+            <div id="resSkippedCount" class="text-xl sm:text-2xl font-black text-amber-800 dark:text-amber-200 mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- أزرار إجراء بعد النتيجة -->
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" onclick="retrySameQuiz()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm shadow-emerald-glow transition cursor-pointer">
+            إعادة نفس الاختبار
+          </button>
+          <button type="button" onclick="retryOnlyWrongQuestions()" id="retryWrongBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xs sm:text-sm shadow-gold-glow transition cursor-pointer">
+            التدرب على الأسئلة الخاطئة فقط
+          </button>
+          <button type="button" onclick="switchView('setup')" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-black text-xs sm:text-sm transition cursor-pointer">
+            اختبار جديد بإعدادات مختلفة
+          </button>
+        </div>
+      </div>
+
+      <!-- فلاتر مراجعة الأسئلة (الكل / الخاطئة / الصحيحة) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-emerald-200/80 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-black text-slate-900 dark:text-white">مراجعة تفصيلية للأسئلة والأدلة</h3>
+          <div class="flex items-center gap-2">
+            <button type="button" data-review="ALL" onclick="setReviewFilter('ALL')" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600 text-white cursor-pointer">الكل</button>
+            <button type="button" data-review="WRONG" onclick="setReviewFilter('WRONG')" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 cursor-pointer">الخاطئة فقط</button>
+            <button type="button" data-review="CORRECT" onclick="setReviewFilter('CORRECT')" class="review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer">الصحيحة فقط</button>
+          </div>
+        </div>
+        <div id="resultReviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. تبويب مستكشف البنك (1,500 سؤال ضع دائرة)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-bank" class="hidden space-y-5 fade-in-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-card-glow p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-emerald-900 dark:text-emerald-300">
+              مستكشف بنك الأسئلة (1,500 سؤال ضع دائرة)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">
+              ابحث وفلتر حسب الوحدة والدرس واطّلع على الإجابات المعتمدة والتفسيرات والأدلة.
+            </p>
+          </div>
+          <span id="bankFilteredCountBadge" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-100 to-amber-100 dark:from-emerald-900/50 dark:to-amber-900/40 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-black border border-emerald-300/70 dark:border-emerald-700/60">
+            النتائج: 1,500 سؤال
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="md:col-span-1">
+            <input id="bankSearchInput" type="text" oninput="renderBankExplorer(1)" placeholder="ابحث بكلمة مفتاحية أو آية أو حديث..." class="w-full rounded-2xl border-2 border-emerald-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div>
+            <select id="bankUnitSelect" onchange="onBankUnitChange()" class="w-full rounded-2xl border-2 border-emerald-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-500">
+              <option value="ALL">جميع الوحدات الدراسية</option>
+            </select>
+          </div>
+          <div>
+            <select id="bankLessonSelect" onchange="renderBankExplorer(1)" class="w-full rounded-2xl border-2 border-amber-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-500">
+              <option value="ALL">جميع الدروس</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="bankQuestionsContainer" class="space-y-3"></div>
+
+      <!-- أزرار ترقيم صفحات المستكشف -->
+      <div id="bankPaginationBar" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. تبويب سجل النتائج المحفوظ محلياً (localStorage)                  -->
+    <!-- ===================================================================== -->
+    <section id="view-records" class="hidden space-y-5 fade-in-up">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200/80 dark:border-emerald-800/60 shadow-card-glow p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">سجل النتائج المحفوظ محلياً</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-semibold">
+              يتم حفظ جميع محاولاتك تلقائياً في متصفحك (localStorage) لمتابعة تطور مستواك.
+            </p>
+          </div>
+          <button type="button" onclick="clearSavedRecords()" class="px-4 py-2.5 rounded-2xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-800 dark:text-rose-300 text-xs sm:text-sm font-black transition cursor-pointer">
+            مسح السجل المحفوظ
+          </button>
+        </div>
+
+        <div id="recordsListContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. بيانات المنهاج المنهجية للتربية الإسلامية - الصف الحادي عشر الأكاديمي
+     *    الفصل الدراسي الأول (منهاج وزارة التربية والتعليم الأردنية 2025/2026)
+     * =========================================================================
+     */
+    const CURRICULUM_UNITS = [
+      {
+        id: 'unit-1',
+        title: 'الوحدة الأولى: واعتصموا بحبل الله جميعاً',
+        badgeColor: 'from-emerald-500 to-teal-600',
+        lightBg: 'bg-emerald-50/90 dark:bg-emerald-950/35 border-emerald-300/80 dark:border-emerald-700/60',
+        lessons: [
+          {
+            id: 'u1-l1',
+            title: 'سورة آل عمران (الآيات الكريمة 102–105)',
+            facts: [
+              {
+                q: 'ما الأمر الأساسي الذي تفتتح به الآيات الكريمة (102–105) من سورة آل عمران حديثها للمؤمنين؟',
+                a: 'تقوى الله حق تقاته والتمسك بحبل الله جميعاً وعدم التفرق.',
+                evidence: 'قال تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ﴾ [آل عمران: 102].',
+                distractors: [
+                  'الاكتفاء بالعبادات الفردية دون الاهتمام بوحدة الصف الاجتماعي.',
+                  'مهادنة أهل الباطل وتقليدهم في كل أمور الحياة.',
+                  'تأجيل الأمر بالمعروف والنهي عن المنكر إلى ما بعد التمكين.'
+                ]
+              },
+              {
+                q: 'بمَ ذكّرت الآيات الكريمة أهل المدينة المنورة لتعزيز الألفة بينهم؟',
+                a: 'بنعمة الله عليهم إذ ألف بين قلوبهم بعد العداوة فصاروا بنعمته إخواناً.',
+                evidence: 'قوله تعالى: ﴿وَاذْكُرُوا نِعْمَتَ اللَّهِ عَلَيْكُمْ إِذْ كُنْتُمْ أَعْدَاءً فَأَلَّفَ بَيْنَ قُلُوبِكُمْ فَأَصْبَحْتُمْ بِنِعْمَتِهِ إِخْوَانًا﴾ [آل عمران: 103].',
+                distractors: [
+                  'بالعصبية القبلية والانتماء المناطقي الضيق.',
+                  'بالغلبة المادية وكثرة العدد فقط دون وحدة القلب.',
+                  'بالاعتماد على التحالفات الخارجية دون إصلاح الداخل.'
+                ]
+              },
+              {
+                q: 'ما الدور الجماعي الذي تحث عليه الآية (104) من سورة آل عمران لحفظ الأمة؟',
+                a: 'وجود فئة أو أمة تدعو إلى الخير وتأمر بالمعروف وتنهى عن المنكر.',
+                evidence: 'قال تعالى: ﴿وَلْتَكُنْ مِنْكُمْ أُمَّةٌ يَدْعُونَ إِلَى الْخَيْرِ وَيَأْمُرُونَ بِالْمَعْرُوفِ وَيَنْهَوْنَ عَنِ الْمُنْكَرِ﴾ [آل عمران: 104].',
+                distractors: [
+                  'الانشغال بالجدل العقيم وترك الدعوة إلى الخير.',
+                  'إلقاء مسؤولية الإصلاح على فئة واحدة دون تعاون المجتمع.',
+                  'تجاهل المنكرات الظاهرة بدعوى حرية الرأي المطلقة.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الاعتصام بحبل الله',
+                def: 'التمسك بكتاب الله وسنة نبيه صلى الله عليه وسلم ودينه القويم والاجتماع عليهما.',
+                wrongTerms: ['التعصب القبلي', 'التنازع المذهبي', 'الانكفاء الفردي']
+              },
+              {
+                term: 'الأمر بالمعروف والنهي عن المنكر',
+                def: 'الحث على كل ما أمر به الشرع وعرف حسنه، والمنع عما نهى عنه الشرع وقبحه.',
+                wrongTerms: ['السكوت عن الباطل', 'التجريح الشخصي', 'الإكراه على الكفر']
+              }
+            ]
+          },
+          {
+            id: 'u1-l2',
+            title: 'الحديث الشريف: اتقاء الشبهات',
+            facts: [
+              {
+                q: 'إلى كم قسم قسّم النبي صلى الله عليه وسلم الأمور في حديث اتقاء الشبهات؟',
+                a: 'إلى ثلاثة أقسام: حلال بيّن، وحرام بيّن، وأمور مشتبهات لا يعلمهن كثير من الناس.',
+                evidence: 'قال رسول الله صلى الله عليه وسلم: «إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ وَبَيْنَهُمَا مُشَبَّهَاتٌ...» [متفق عليه].',
+                distractors: [
+                  'إلى قسمين فقط: حلال مطلق وحرام مطلق دون منطقة وسطى.',
+                  'إلى أربعة أقسام متساوية في وضوح حكمها للعامة.',
+                  'إلى أمور مباحة مطلقاً لا تدخل تحت أي ضابط شرعي.'
+                ]
+              },
+              {
+                q: 'ما مآل من وقع في الشبهات وفق دلالة الحديث الشريف؟',
+                a: 'يوشك أن يقع في الحرام كالراعي يرعى حول الحمى يوشك أن يرتع فيه.',
+                evidence: 'قوله صلى الله عليه وسلم: «وَمَنْ وَقَعَ فِي الشُّبُهَاتِ وَقَعَ فِي الْحَرَامِ» [متفق عليه].',
+                distractors: [
+                  'ينجو تلقائياً دون الحاجة إلى التورع أو الاستفسار.',
+                  'يُعفى عنه مطلقاً حتى لو تكرر منه ذلك عن عمد.',
+                  'يُعدّ متورعاً بمجرد الإقدام على الشبهة دون تثبت.'
+                ]
+              },
+              {
+                q: 'ما الذي أشار إليه النبي صلى الله عليه وسلم بقوله: «ألا وإن في الجسد مضغة»؟',
+                a: 'القلب؛ فإذا صلح صلح الجسد كله، وإذا فسد فسد الجسد كله.',
+                evidence: 'قوله صلى الله عليه وسلم: «أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ...» [متفق عليه].',
+                distractors: [
+                  'اللسان فقط دون اعتبار لأثر الإيمان في الباطن.',
+                  'البدن الظاهر وحده بمعزل عن النية والإخلاص.',
+                  'الجوارح جميعها باستثناء البصيرة والنية.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الشبهات',
+                def: 'الأمور الملتبسة التي يتردد حكمها بين الحلال والحرام لخفاء الدليل أو تعارضه عند بعض الناس.',
+                wrongTerms: ['الفرائض المتفق عليها', 'الكبائر المعلومة', 'المباحات الظاهرة']
+              },
+              {
+                term: 'الورع',
+                def: 'ترك ما قد يضر في الدين أو يوقع في الحرام احتياطاً وحفظاً للدين والعرض.',
+                wrongTerms: ['التساهل المذموم', 'التشدد غير المنضبط', 'الغفلة عن العواقب']
+              }
+            ]
+          },
+          {
+            id: 'u1-l3',
+            title: 'من صور الضلال',
+            facts: [
+              {
+                q: 'ما أبرز صور الضلال العقدي والعملي التي يحذر منها منهج التربية الإسلامية؟',
+                a: 'الشرك بالله، والكفر، والنفاق، والابتداع في الدين.',
+                evidence: 'قال تعالى: ﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَنْ يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَلِكَ لِمَنْ يَشَاءُ﴾ [النساء: 48].',
+                distractors: [
+                  'الحرص على طلب العلم النافع والتفكر في الكون.',
+                  'إصلاح ذات البين والوفاء بالعقود والعهود.',
+                  'بر الوالدين وصلة الرحم وإكرام الضيف.'
+                ]
+              },
+              {
+                q: 'كيف يتجلى خطر النفاق على الفرد والمجتمع المسلم؟',
+                a: 'بإظهار الإيمان وإبطان الكفر أو مخالفة القول للعمل مما يزعزع الثقة والوحدة.',
+                evidence: 'قال تعالى: ﴿إِنَّ الْمُنَافِقِينَ فِي الدَّرْكِ الْأَسْفَلِ مِنَ النَّارِ﴾ [النساء: 145].',
+                distractors: [
+                  'بتعزيز الصدق والوضوح بين أفراد المجتمع.',
+                  'بزيادة التماسك الأخوي بين المسلمين.',
+                  'برفع شأن الأمة ونشر العدل بين الناس.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'البدعة في الدين',
+                def: 'إحداث أمر في الدين ليس له أصل معتبر في الكتاب أو السنة على وجه التعبد والتقرب.',
+                wrongTerms: ['الاجتهاد الفقهي المنضبط', 'التطور التقني المباح', 'إحياء السنن المهجورة']
+              },
+              {
+                term: 'النفاق الاعتقادي',
+                def: 'إظهار الإسلام والإيمان علانيةً وإبطان الكفر والعداوة للدين سراً.',
+                wrongTerms: ['السهو غير المقصود', 'التأويل السائغ', 'الخشوع الظاهر']
+              }
+            ]
+          },
+          {
+            id: 'u1-l4',
+            title: 'كرامة الإنسان في الشريعة الإسلامية',
+            facts: [
+              {
+                q: 'بمَ قرّر القرآن الكريم تكريم الإنسان بصرف النظر عن لونه أو جنسه أو نسبه؟',
+                a: 'بقوله تعالى: ﴿وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ﴾ في سورة الإسراء.',
+                evidence: 'قال تعالى: ﴿وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ وَحَمَلْنَاهُمْ فِي الْبَرِّ وَالْبَحْرِ وَرَزَقْنَاهُمْ مِنَ الطَّيِّبَاتِ﴾ [الإسراء: 70].',
+                distractors: [
+                  'بحسب الثروة والمكانة الاجتماعية فقط.',
+                  'بحسب الانتماء الجغرافي أو الطبقي.',
+                  'بشرط التفوق البدني أو المادي وحده.'
+                ]
+              },
+              {
+                q: 'من مظاهر حفظ الكرامة الإنسانية في التشريع الإسلامي:',
+                a: 'صون النفس والعرض والمال والعقل وتجريم الاعتداء عليها بغير حق.',
+                evidence: 'حجة الوداع: «إن دماءكم وأموالكم وأعراضكم عليكم حرام...».',
+                distractors: [
+                  'إباحة التنمر والسخرية من الآخرين في المجالس.',
+                  'إهدار حقوق الضعفاء والعمال عند التعاقد.',
+                  'التمييز بين الناس في الحقوق الأساسية أمام القضاء.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الكرامة الإنسانية',
+                def: 'القيمة السامية التي منحها الله للإنسان فاستحق بها الاحترام والرعاية وحفظ الحقوق.',
+                wrongTerms: ['الامتياز الطبقي', 'الاستعلاء العرقي', 'الاستبداد بالرأي']
+              }
+            ]
+          },
+          {
+            id: 'u1-l5',
+            title: 'الزواج: مشروعيته ومقدماته',
+            facts: [
+              {
+                q: 'ما حكم الزواج في الأصل في الشريعة الإسلامية؟',
+                a: 'مشروع ومندوب إليه لمن يقدر على مؤنته وتتوفر لديه الرغبة، وقد يجب أو يكره أو يحرم بحسب الأحوال.',
+                evidence: 'قال تعالى: ﴿وَأَنْكِحُوا الْأَيَامَى مِنْكُمْ وَالصَّالِحِينَ مِنْ عِبَادِكُمْ وَإِمَائِكُمْ﴾ [النور: 32].',
+                distractors: [
+                  'مباح على إطلاقه لا يعتريه أي حكم تكليفي آخر.',
+                  'مكروه في جميع الأحوال لمن يطلب العلم الشرعي.',
+                  'واجب على كل إنسان حتى لو عجز عن النفقة وأضر بزوجه.'
+                ]
+              },
+              {
+                q: 'ما ضوابط الخطبة في الإسلام كما قررها الفقه والمنهاج؟',
+                a: 'أن تكون المرأة خالية من الموانع الشرعية، والاقتصار على النظر المباح بوجود محرم أو في إطار محترم.',
+                evidence: 'قال رسول الله صلى الله عليه وسلم: «إِذَا خَطَبَ أَحَدُكُمُ الْمَرْأَةَ فَإِنِ اسْتَطَاعَ أَنْ يَنْظُرَ إِلَى مَا يَدْعُوهُ إِلَى نِكَاحِهَا فَلْيَفْعَلْ».',
+                distractors: [
+                  'اعتبار الخطبة عقد زواج تام يترتب عليه كل آثار العقد فوراً.',
+                  'جواز الخلوة التامة بالخطيبة بمجرد قراءة الفاتحة.',
+                  'إلزام أحد الطرفين بالاستمرار إذا ظهر عدم التوافق قبل العقد.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الخطبة',
+                def: 'إبداء الرغبة في الزواج ومفاتحة ولي المرأة أو من يقوم مقامه تمهيداً لإبرام عقد الزواج.',
+                wrongTerms: ['الطلاق الرجعي', 'الخلع القضائي', 'الإيصاء المالي']
+              }
+            ]
+          },
+          {
+            id: 'u1-l6',
+            title: 'الجهاد في الإسلام',
+            facts: [
+              {
+                q: 'ما المفهوم الشامل للجهاد في الإسلام؟',
+                a: 'بذل الجهد والطاقة في سبيل الله لنصرة الحق ودفع العدوان وتزكية النفس، ويشمل جهاد النفس والمال والكلمة والسلاح.',
+                evidence: 'قال تعالى: ﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾ [العنكبوت: 69].',
+                distractors: [
+                  'القتال العشوائي والاعتداء على المدنيين والآمنين.',
+                  'سلب أموال الناس وإكراههم على اعتناق الإسلام.',
+                  'مظهر موسمي يقتصر على القتال فقط دون تزكية أو علم.'
+                ]
+              },
+              {
+                q: 'من أخلاقيات الجهاد والقتال في الإسلام عند مشروعيته:',
+                a: 'عدم قتل النساء والأطفال والشيوخ غير المقاتلين وعدم التمثيل بالقتلى أو إفساد الزرع بلا مسوغ.',
+                evidence: 'وصية النبي صلى الله عليه وسلم للجيوش: «لا تغدروا ولا تغلوا ولا تقتلوا وليداً».',
+                distractors: [
+                  'نقض العهود والمواثيق متى سنحت الفرصة.',
+                  'الانتقام الجماعي من الأبرياء.',
+                  'تدمير دور العبادة والمرافق المدنية دون ضرورة عسكرية.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الجهاد',
+                def: 'بذل الوسع والجهد في طاعة الله ومرضاته، ومواجهة الباطل والعدوان وفق الضوابط الشرعية.',
+                wrongTerms: ['البغي والعدوان', 'الإرهاب والترويع', 'الفرار من المسؤولية']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit-2',
+        title: 'الوحدة الثانية: وجعلناكم شعوباً وقبائل لتعارفوا',
+        badgeColor: 'from-sky-500 to-cyan-600',
+        lightBg: 'bg-sky-50/90 dark:bg-sky-950/35 border-sky-300/80 dark:border-sky-700/60',
+        lessons: [
+          {
+            id: 'u2-l1',
+            title: 'جهود علماء المسلمين في خدمة القرآن الكريم',
+            facts: [
+              {
+                q: 'في عهد من جُمع القرآن الكريم في مصحف واحد بعد وفاة النبي صلى الله عليه وسلم؟',
+                a: 'في عهد الخليفة أبي بكر الصديق رضي الله عنه بإشارة من عمر بن الخطاب رضي الله عنه وتولي زيد بن ثابت رضي الله عنه.',
+                evidence: 'كان ذلك بعد معركة اليمامة واستشهاد عدد من القراء حفاظاً على القرآن من الضياع.',
+                distractors: [
+                  'في عهد الخليفة عمر بن الخطاب فقط دون تدوين سابق.',
+                  'في القرن الثالث الهجري عند تدوين دواوين الحديث.',
+                  'في العصر العباسي المتأخر بعد انتشار المطابع.'
+                ]
+              },
+              {
+                q: 'بمَ تميز عمل عثمان بن عفان رضي الله عنه في خدمة المصحف الشريف؟',
+                a: 'بنسخ المصاحف العثمانية وإرسالها إلى الأمصار لتوحيد القراءة على حرف قريش وجمع الناس على مصحف واحد.',
+                evidence: 'أُرسلت المصاحف إلى الكوفة والبصرة والشام ومكة وبقي مصحف في المدينة.',
+                distractors: [
+                  'بحذف السور المكية من المصاحف المرسلة للأمصار.',
+                  'بترجمة ألفاظ القرآن فقط دون الإبقاء على النص العربي.',
+                  'بإلغاء النقط والحركات إلى الأبد.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'علم القراءات',
+                def: 'علم يُعرف به كيفية أداء كلمات القرآن الكريم واختلافها معزوّة لناقلها من أئمة القراء.',
+                wrongTerms: ['علم الجغرافيا التاريخية', 'علم العروض والقافية', 'علم الفلك الشرعي']
+              }
+            ]
+          },
+          {
+            id: 'u2-l2',
+            title: 'العزيمة والرخصة',
+            facts: [
+              {
+                q: 'ما المقصود بالرخصة الشرعية في أصول الفقه؟',
+                a: 'ما شرعه الله من الأحكام تخفيفاً على المكلف في حالات الأعذار والمشقة مع بقاء حكم العزيمة قائماً.',
+                evidence: 'قال تعالى: ﴿يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ﴾ [البقرة: 185].',
+                distractors: [
+                  'إسقاط التكليف نهائياً عن المكلف بلا عذر.',
+                  'تغيير حكم الله الثابت في كل الأحوال دون ضابط.',
+                  'استحداث عبادة جديدة لم يرد بها دليل.'
+                ]
+              },
+              {
+                q: 'من أمثلة الرخص الشرعية التي يقررها المنهاج:',
+                a: 'قصر الصلاة والفطر في السفر، والتيمم عند فقد الماء أو العجز عن استعماله.',
+                evidence: 'قال تعالى: ﴿وَإِنْ كُنْتُمْ مَرْضَى أَوْ عَلَى سَفَرٍ... فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾ [النساء: 43].',
+                distractors: [
+                  'ترك الصلاة في الحضر دون عذر مرض أو سفر.',
+                  'إفطار رمضان عمداً في الإقامة بلا سبب شرعي.',
+                  'إسقاط الزكاة عن الغني القادر.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'العزيمة',
+                def: 'الحكم الشرعي الأصلي الثابت ابتداءً من غير اختصاص بعذر ولا عارض.',
+                wrongTerms: ['الرخصة الطارئة', 'الاستثناء الموقوت', 'البدعة المستحدثة']
+              },
+              {
+                term: 'الرخصة',
+                def: 'ما تغيّر حكمه إلى سهولة ويسر لعذر طارئ مع قيام السبب المحظور أصلاً.',
+                wrongTerms: ['العقوبة التعزيرية', 'الواجب العيني الدائم', 'الشرط الأصلي']
+              }
+            ]
+          },
+          {
+            id: 'u2-l3',
+            title: 'معركة مؤتة (8 هـ)',
+            facts: [
+              {
+                q: 'أين وقعت معركة مؤتة في السنة الثامنة للهجرة؟',
+                a: 'في منطقة مؤتة جنوب الأردن (محافظة الكرك حالياً).',
+                evidence: 'تُعدّ مؤتة من أبرز المشاهد التاريخية في جنوب بلاد الشام على أرض الأردن.',
+                distractors: [
+                  'في شمال الحجاز قرب المدينة المنورة.',
+                  'في جنوب الجزيرة العربية قرب اليمن.',
+                  'في شرق العراق قرب الكوفة.'
+                ]
+              },
+              {
+                q: 'من هم القادة الثلاثة الذين عيّنهم النبي صلى الله عليه وسلم في غزوة مؤتة؟',
+                a: 'زيد بن حارثة، ثم جعفر بن أبي طالب، ثم عبد الله بن رواحة رضي الله عنهم.',
+                evidence: 'قال النبي صلى الله عليه وسلم: «أمير الناس زيد بن حارثة، فإن أصيب زيد فجعفر بن أبي طالب، فإن أصيب جعفر فعبد الله بن رواحة».',
+                distractors: [
+                  'أبو بكر الصديق، وعمر بن الخطاب، وعثمان بن عفان رضي الله عنهم.',
+                  'سعد بن معاذ، وأسيد بن حضير، وحذيفة بن اليمان رضي الله عنهم.',
+                  'طلحة بن عبيد الله، والزبير بن العوام، وسعيد بن زيد رضي الله عنهم.'
+                ]
+              },
+              {
+                q: 'ماذا فعل خالد بن الوليد رضي الله عنه بعد استشهاد القادة الثلاثة لحفظ الجيش؟',
+                a: 'تولّى القيادة بعد اتفاق المسلمين وأدار انسحاباً منظماً ذكياً حقن دماء الصحابة وأظهر هيبة المسلمين.',
+                evidence: 'سُمّي خالد بن الوليد يومها «سيف الله المسلول» ونجح في الحفاظ على بقية الجيش.',
+                distractors: [
+                  'تفرق الجيش دون خطة أو قيادة.',
+                  'استسلم الجيش بالكامل لقوات الروم.',
+                  'استمر في هجوم غير متكافئ أدى لإبادة الجيش.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'القيادة والشورى في الأزمات',
+                def: 'القدرة على تقدير الموقف والموازنة بين المصالح والمفاسد لحفظ الأرواح وتحقيق المقاصد.',
+                wrongTerms: ['الاندفاع غير المحسوب', 'التنازع على القيادة', 'إهمال سلامة الصف']
+              }
+            ]
+          },
+          {
+            id: 'u2-l4',
+            title: 'المحرمات من النساء',
+            facts: [
+              {
+                q: 'تنقسم النساء المحرمات على الرجل في الفقه الإسلامي إلى قسمين رئيسيين هما:',
+                a: 'محرمات تحريماً مؤبداً، ومحرمات تحريماً مؤقتاً.',
+                evidence: 'ورد تفصيل المحرمات المؤبدة في قوله تعالى: ﴿حُرِّمَتْ عَلَيْكُمْ أُمَّهَاتُكُمْ وَبَنَاتُكُمْ...﴾ [النساء: 23].',
+                distractors: [
+                  'محرمات بسبب اللون فقط، ومحرمات بسبب اللغة فقط.',
+                  'محرمات في فصل الشتاء فقط، ومباحات في الصيف.',
+                  'محرمات على الأغنياء دون الفقراء.'
+                ]
+              },
+              {
+                q: 'ما أسباب التحريم المؤبد المذكورة في المنهاج؟',
+                a: 'النسب (القرابة)، والرضاع، والمصاهرة.',
+                evidence: 'يستوي الرضاع المحرم مع النسب في التحريم وفق ضوابطه الشرعية.',
+                distractors: [
+                  'الجوار والزمالة في العمل فقط.',
+                  'اختلاف البلد أو الجنسية.',
+                  'عدم وجود صداق مسمى وقت الخطبة.'
+                ]
+              },
+              {
+                q: 'من أمثلة التحريم المؤقت:',
+                a: 'الجمع بين الأختين، أو الجمع بين المرأة وعمتها أو خالتها، أو الزواج من معتدة للغير.',
+                evidence: 'يزول التحريم المؤقت بزوال سببه كانتهاء العدة أو فراق المحرّم.',
+                distractors: [
+                  'تحريم الأم والبنت والأخت.',
+                  'تحريم أم الزوجة بمجرد العقد الصحيح.',
+                  'تحريم بنت الزوجة المدخول بها.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'التحريم المؤبد',
+                def: 'منع زواج الرجل بامرأة معينة منعاً دائماً لا يزول بحال من الأحوال.',
+                wrongTerms: ['الزواج الموقوت', 'العدة الشرعية', 'الخطبة المشروطة']
+              },
+              {
+                term: 'التحريم المؤقت',
+                def: 'منع الزواج بامرأة لعارض أو سبب يزول بزواله كالعدة أو الجمع بين أختين.',
+                wrongTerms: ['المحرمية بالنسب', 'الولاية العامة', 'النفقة الواجبة']
+              }
+            ]
+          },
+          {
+            id: 'u2-l5',
+            title: 'التعايش الإنساني',
+            facts: [
+              {
+                q: 'ما الأساس القرآني للتعارف والتعايش بين البشر على اختلاف شعوبهم وقبائلهم؟',
+                a: 'قوله تعالى: ﴿يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَى وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا﴾ [الحجرات: 13].',
+                evidence: 'جعل الله التعارف غاية التنوع، والتقوى معيار التفاضل.',
+                distractors: [
+                  'التناحر الدائم وإقصاء المختلف في الرأي أو الانتماء.',
+                  'اعتبار التنوع سبباً للعداء والصراع الأبدي.',
+                  'إلغاء الخصوصيات الثقافية المشروعة قسراً.'
+                ]
+              },
+              {
+                q: 'من مجالات التعايش الإنساني في المجتمع:',
+                a: 'البر والعدل وحسن الجوار والتعاون على الخير وحفظ الحقوق.',
+                evidence: 'قال تعالى: ﴿لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ أَنْ تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ﴾ [الممتحنة: 8].',
+                distractors: [
+                  'الظلم وهضم حقوق الجيران.',
+                  'نشر الكراهية والفرقة بين أبناء الوطن الواحد.',
+                  'الامتناع عن تقديم المساعدة الإنسانية للمحتاجين.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'التعايش الإنساني',
+                def: 'العيش المشترك القائم على الاحترام المتبادل والعدل والسلام والتعاون على المصالح المشتركة.',
+                wrongTerms: ['الإقصاء والتهميش', 'التعصب الأعمى', 'القطيعة الاجتماعية']
+              }
+            ]
+          },
+          {
+            id: 'u2-l6',
+            title: 'الحقوق المالية والاجتماعية للمرأة في الإسلام',
+            facts: [
+              {
+                q: 'ما حكم تصرف المرأة الراشدة الرشيدة في مالها الخاص في الإسلام؟',
+                a: 'لها ذمة مالية مستقلة كاملة، ولها حق التملك والبيع والشراء والهبة والاستثمار دون إجبار أو انتزاع من أحد.',
+                evidence: 'قال تعالى: ﴿لِلرِّجَالِ نَصِيبٌ مِمَّا اكْتَسَبُوا وَلِلنِّسَاءِ نَصِيبٌ مِمَّا اكْتَسَبْنَ﴾ [النساء: 32].',
+                distractors: [
+                  'يؤول مالها تلقائياً إلى وليها أو زوجها بمجرد الزواج.',
+                  'لا يحق لها التملك أو التعاقد المالي مطلقاً.',
+                  'يُشترط في تصرفها المالي موافقة الجيران دائماً.'
+                ]
+              },
+              {
+                q: 'من الحقوق الاجتماعية للمرأة التي أكدها المنهاج:',
+                a: 'حق التعليم، وحق اختيار الزوج برضاها، وحق الحضانة، وحق التكريم وصون العرض.',
+                evidence: 'نهى الإسلام عن إكراه الفتاة على الزواج، ورتب عقوبة رادعة على قذف المحصنات.',
+                distractors: [
+                  'حرمانها من التعليم الأساسي والعالي.',
+                  'إجبارها على الزواج ممن لا ترضاه.',
+                  'إسقاط حقها في الحضانة دون مسوغ شرعي.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الذمة المالية المستقلة للمرأة',
+                def: 'أهلية المرأة التامة لتملك الأموال والتصرف فيها بعقود مشروعة مستقلة عن ذمة الزوج أو الأب.',
+                wrongTerms: ['الحجر الدائم على المرأة', 'مصادرة مال الزوجة', 'إسقاط النفقة الواجبة']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit-3',
+        title: 'الوحدة الثالثة: وتعاونوا على البر والتقوى',
+        badgeColor: 'from-amber-500 to-orange-600',
+        lightBg: 'bg-amber-50/90 dark:bg-amber-950/35 border-amber-300/80 dark:border-amber-700/60',
+        lessons: [
+          {
+            id: 'u3-l1',
+            title: 'سورة آل عمران (الآيات الكريمة 169–174)',
+            facts: [
+              {
+                q: 'ما حال الشهداء في سبيل الله كما وصفتها الآية (169) من سورة آل عمران؟',
+                a: 'أحياء عند ربهم يُرزقون، فرحين بما آتاهم الله من فضله ويستبشرون بمن لم يلحق بهم من خلفهم.',
+                evidence: 'قال تعالى: ﴿وَلَا تَحْسَبَنَّ الَّذِينَ قُتِلُوا فِي سَبِيلِ اللَّهِ أَمْوَاتًا بَلْ أَحْيَاءٌ عِنْدَ رَبِّهِمْ يُرْزَقُونَ﴾ [آل عمران: 169].',
+                distractors: [
+                  'منقطعو العمل والأجر بمجرد مفارقة الدنيا.',
+                  'في حالة خوف وحزن دائم على ما فاتهم.',
+                  'محرومون من نعيم القرب والرضا الإلهي.'
+                ]
+              },
+              {
+                q: 'بمَ قابل المؤمنون الابتلاء والمحن في قوله تعالى: ﴿الَّذِينَ اسْتَجَابُوا لِلَّهِ وَالرَّسُولِ مِنْ بَعْدِ مَا أَصَابَهُمُ الْقَرْحُ﴾؟',
+                a: 'بالثبات والطاعة واليقين بالله والإحسان، فكان لهم فضل عظيم.',
+                evidence: 'قال تعالى: ﴿لِلَّذِينَ أَحْسَنُوا مِنْهُمْ وَاتَّقَوْا أَجْرٌ عَظِيمٌ﴾ [آل عمران: 172].',
+                distractors: [
+                  'بالتراجع عن الحق واليأس من رحمة الله.',
+                  'بمخالفة أمر الرسول صلى الله عليه وسلم.',
+                  'بترك العمل الصالح عند اشتداد المحنة.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'حياة الشهداء عند ربهم',
+                def: 'حياة برزخية خاصة كريمة يرزق فيها الشهداء وينعمون بفضل الله ورضوانه.',
+                wrongTerms: ['العودة الدنيوية الدائمة', 'انقطاع الثواب بعد الموت', 'الشعور بالوحشة والخوف']
+              }
+            ]
+          },
+          {
+            id: 'u3-l2',
+            title: 'الحديث الشريف: رضا الله تعالى',
+            facts: [
+              {
+                q: 'ما الغاية الأسمى التي يسعى إليها المؤمن في أعماله وأقواله؟',
+                a: 'ابتغاء مرضاة الله تعالى والالتزام بأوامره واجتناب نواهيه.',
+                evidence: 'قال تعالى: ﴿وَرِضْوَانٌ مِنَ اللَّهِ أَكْبَرُ﴾ [التوبة: 72].',
+                distractors: [
+                  'إرضاء الناس ولو بسخط الله ومخالفة شرعه.',
+                  'التفاخر والمباهاة أمام الآخرين.',
+                  'تحقيق المكاسب المادية بأي وسيلة.'
+                ]
+              },
+              {
+                q: 'كيف يجمع المؤمن بين طلب رضا الله وحسن معاملة الناس؟',
+                a: 'بجعل رضا الله فوق كل اعتبار، وأداء الحقوق للناس بصدق وإنصاف دون مجاملة في الحرام.',
+                evidence: 'العمل الصالح الخالص لله يثمر طمأنينة القلب وصلاح المجتمع.',
+                distractors: [
+                  'بتقديم هوى النفس على حكم الشرع.',
+                  'بمجاملة المخطئ على حساب الحق.',
+                  'بعزل العبادة عن الأخلاق والسلوك.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'ابتغاء مرضاة الله',
+                def: 'قصد وجه الله وحده في الأقوال والأفعال والأحوال طلباً لثوابه وقربه.',
+                wrongTerms: ['الرياء والسمعة', 'حب الظهور', 'المصلحة الذاتية المحضة']
+              }
+            ]
+          },
+          {
+            id: 'u3-l3',
+            title: 'فتح مكة (8 هـ)',
+            facts: [
+              {
+                q: 'ما السبب المباشر الذي أدى إلى فتح مكة المكرمة في السنة الثامنة للهجرة؟',
+                a: 'نقض قريش وحلفائها بني بكر عهد صلح الحديبية باعتدائهم على قبيلة خزاعة حليفة المسلمين.',
+                evidence: 'خرج النبي صلى الله عليه وسلم في جيش كبير إلى مكة المكرمة في رمضان سنة 8 هـ.',
+                distractors: [
+                  'بدء المسلمين بالاعتداء على قوافل قريش في مكة.',
+                  'انتهاء موسم الحج في السنة الأولى للهجرة.',
+                  'وقوع مجاعة في المدينة المنورة فقط.'
+                ]
+              },
+              {
+                q: 'ماذا قال النبي صلى الله عليه وسلم لأهل مكة عند الفتح مجسداً قمة العفو والرحمة؟',
+                a: '«اذهبوا فأنتم الطلقاء».',
+                evidence: 'أظهر النبي صلى الله عليه وسلم عفواً شاملاً عند المقدرة رغم ما لقيه وأصحابه من أذى.',
+                distractors: [
+                  '«لا تثريب عليكم في الدنيا ولا في الآخرة».',
+                  '«خذوا أموالكم ولا تقتربوا من المسجد الحرام».',
+                  '«غادروا مكة إلى الطائف فوراً».'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'العفو عند المقدرة',
+                def: 'الصفح والتجاوز عمن أساء مع القدرة التامة على العقاب، طلباً لثواب الله وتأليفاً للقلوب.',
+                wrongTerms: ['العجز عن الانتقام', 'التنازل عن الحقوق العامة', 'التغافل عن الجرائم']
+              }
+            ]
+          },
+          {
+            id: 'u3-l4',
+            title: 'حقوق الزوجين في الإسلام',
+            facts: [
+              {
+                q: 'ما القاعدة الجامعة التي نظّمت العلاقة بين الزوجين في القرآن الكريم؟',
+                a: 'المودة والرحمة والعدل والمعاشرة بالمعروف.',
+                evidence: 'قال تعالى: ﴿وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ﴾ [النساء: 19].',
+                distractors: [
+                  'التسلط والقهر وتغليب مصلحة طرف واحد دائماً.',
+                  'القطيعة وإهمال التواصل والحوار الأسري.',
+                  'ربط الاحترام بالظروف المادية المتقلبة فقط.'
+                ]
+              },
+              {
+                q: 'من حقوق الزوجة المالية على الزوج في الإسلام:',
+                a: 'المهر والنفقة الواجبة بالمعروف من مأكل وملبس ومسكن وعلاج بحسب السعة.',
+                evidence: 'قال تعالى: ﴿لِيُنْفِقْ ذُو سَعَةٍ مِنْ سَعَتِهِ﴾ [الطلاق: 7].',
+                distractors: [
+                  'إلزام الزوجة بالإنفاق على البيت من مالها الخاص.',
+                  'إسقاط المهر عن الزوجة دون رضاها.',
+                  'حرمان الزوجة من المسكن الملائم.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'المعاشرة بالمعروف',
+                def: 'حسن الصحبة ولين الجانب والإنفاق بالعدل والوفاء بالحقوق والواجبات بين الزوجين.',
+                wrongTerms: ['الإضرار بالزوجة', 'الإهمال المتبادل', 'التقصير المتعمد']
+              }
+            ]
+          },
+          {
+            id: 'u3-l5',
+            title: 'تنظيم النسل وتحديده',
+            facts: [
+              {
+                q: 'ما الفرق بين تنظيم النسل وتحديد النسل في ضوء المنهاج الإسلامي؟',
+                a: 'تنظيم النسل هو المباعدة بين الأحمال أو إيقافها مؤقتاً لمصلحة معتبرة وهو جائز، بينما تحديد النسل أي منعه نهائياً بتشريع ملزم مرفوض شرعاً.',
+                evidence: 'يُراعى في تنظيم النسل تراضي الزوجين وعدم الإضرار الصحي أو الشرعي.',
+                distractors: [
+                  'هما بمعنى واحد ويجوزان معاً في كل الظروف.',
+                  'تحديد النسل واجب شرعي على جميع الأسر.',
+                  'تنظيم النسل حرام مطلقاً حتى مع وجود عذر صحي للزوجة.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'تنظيم النسل',
+                def: 'تنظيم الإنجاب ومباعدة فترات الحمل برضا الزوجين وموافقة الشرع رعاية لصحة الأسرة وتربيتها.',
+                wrongTerms: ['تحديد النسل الإجباري', 'وأد البنات', 'إهمال رعاية الأبناء']
+              }
+            ]
+          },
+          {
+            id: 'u3-l6',
+            title: 'الأمن الغذائي والوحدة الوطنية',
+            facts: [
+              {
+                q: 'كيف يحقق الإسلام الأمن الغذائي في المجتمع؟',
+                a: 'بتشجيع الإنتاج والعمل والزراعة، وتحريم الإسراف والتبذير، وحث القادرين على إطعام الطعام والتكافل.',
+                evidence: 'قال تعالى: ﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ﴾ [الأعراف: 31].',
+                distractors: [
+                  'بالاعتماد الكلي على الاستيراد وترك الإنتاج المحلي.',
+                  'بإهدار فائض الطعام دون حفظ أو توزيع.',
+                  'باحتكار السلع الغذائية ورفع أسعارها.'
+                ]
+              },
+              {
+                q: 'من دعائم الوحدة الوطنية في الإسلام:',
+                a: 'العدل والمساواة بين المواطنين، وحماية الوطن والدفاع عنه، ونبذ الفتن والشائعات.',
+                evidence: 'الوطن الآمن المستقر نعمة كبرى تستوجب الشكر والعمل المشترك.',
+                distractors: [
+                  'إثارة النعرات المناطقية والفئوية.',
+                  'نشر الشائعات المغرضة لزعزعة الثقة.',
+                  'تقديم المصالح الضيقة على المصلحة العامة.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'الأمن الغذائي',
+                def: 'توافر الغذاء الكافي والآمن والمغذي لجميع أفراد المجتمع بصورة مستدامة مع صون النعم.',
+                wrongTerms: ['الإسراف والتبذير', 'احتكار الأقوات', 'إهمال الزراعة والإنتاج']
+              },
+              {
+                term: 'الوحدة الوطنية',
+                def: 'تلاحم أبناء الوطن وتضامنهم في حفظ أمنه واستقراره وتقدمه على أساس العدل والمواطنة الصالحة.',
+                wrongTerms: ['الفرقة والتناحر', 'الانعزال الاجتماعي', 'التنابز بالألقاب']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'unit-4',
+        title: 'الوحدة الرابعة: لتسكنوا إليها',
+        badgeColor: 'from-violet-500 to-purple-600',
+        lightBg: 'bg-violet-50/90 dark:bg-violet-950/35 border-violet-300/80 dark:border-violet-700/60',
+        lessons: [
+          {
+            id: 'u4-l1',
+            title: 'سورة الروم (الآيات الكريمة 21–24)',
+            facts: [
+              {
+                q: 'ما الآية الأولى من آيات سورة الروم (21–24) التي تبرز نعمة الزواج والسكينة؟',
+                a: 'قوله تعالى: ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً﴾ [الروم: 21].',
+                evidence: 'تُعدّ هذه الآية أساساً في بناء الأسرة المسلمة على السكينة والمودة والرحمة.',
+                distractors: [
+                  'خلق الإنسان من تراب فقط دون ذكر للأسرة.',
+                  'اختلاف الألسنة والألوان لزيادة التنافر.',
+                  'نزول الغيث وإحياء الأرض بعد موتها فقط.'
+                ]
+              },
+              {
+                q: 'من آيات الله الكونية في سورة الروم (21–24) المذكورة في الدرس:',
+                a: 'خلق السماوات والأرض واختلاف الألسنة والألوان، ومنام الليل والنهار، والبرق والخوف والطمع.',
+                evidence: 'قال تعالى: ﴿إِنَّ فِي ذَلِكَ لَآيَاتٍ لِقَوْمٍ يَعْقِلُونَ / يَسْمَعُونَ / يَتَفَكَّرُونَ﴾ [الروم: 21-24].',
+                distractors: [
+                  'ظواهر لا تدل على قدرة الخالق وحكمته.',
+                  'أمور تقتصر على أهل زمان معين دون غيرهم.',
+                  'مظاهر طبيعية عشوائية لا نظام فيها.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'السكينة والمودة والرحمة',
+                def: 'طمأنينة النفس واستقرارها، ومحبة القلب وتآلفه، وعطف كل زوج على الآخر ومراعاة ضعفه.',
+                wrongTerms: ['الجفاء والخصام الدائم', 'القلق والتنافر', 'الأنانية والانفراد']
+              }
+            ]
+          },
+          {
+            id: 'u4-l2',
+            title: 'مكانة السنة النبوية في التشريع الإسلامي',
+            facts: [
+              {
+                q: 'ما مكانة السنة النبوية الشريفة بالنسبة للقرآن الكريم؟',
+                a: 'هي المصدر الثاني للتشريع الإسلامي، وتأتي مبيّنة ومفصّلة ومخصّصة ومؤكدة لما ورد في القرآن الكريم ومستقلة ببعض الأحكام.',
+                evidence: 'قال تعالى: ﴿وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ وَمَا نَهَاكُمْ عَنْهُ فَانْتَهُوا﴾ [الحشر: 7].',
+                distractors: [
+                  'مصدر ثانوي يمكن الاستغناء عنه بالاجتهاد الفردي.',
+                  'تعارض القرآن الكريم وتنسخ أصوله القطعية.',
+                  'تقتصر على السيرة التاريخية فقط دون أحكام شرعية.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'السنة النبوية',
+                def: 'كل ما أُثر عن النبي صلى الله عليه وسلم من قول أو فعل أو تقرير أو صفة خَلقية أو خُلقية.',
+                wrongTerms: ['القياس العقلي المجرد', 'الاستحسان اللغوي', 'العادات المحلية']
+              }
+            ]
+          },
+          {
+            id: 'u4-l3',
+            title: 'مراعاة الأعراف في الشريعة الإسلامية',
+            facts: [
+              {
+                q: 'متى يُعتدّ بالعرف في الشريعة الإسلامية؟',
+                a: 'إذا كان عرفاً صحيحاً مطرداً أو غالباً، ولم يخالف نصاً شرعياً قاطعاً أو قاعدة كلية من قواعد الشريعة.',
+                evidence: 'القاعدة الفقهية: «العادة مُحكّمة» ضمن ضوابط الشرع المعتبرة.',
+                distractors: [
+                  'حتى لو أحلّ حراماً أو حرّم حلالاً ثابتاً بالكتاب والسنة.',
+                  'ولو كان عرفاً فاسداً يقوم على الظلم وأكل أموال الناس بالباطل.',
+                  'بمجرد كونه عادة قديمة ولو لم ينتشر.'
+                ]
+              }
+            ],
+            concepts: [
+              {
+                term: 'العرف الصحيح',
+                def: 'ما تعارفه الناس وساروا عليه في أقوالهم أو أفعالهم مما لا يخالف حكماً شرعياً ولا يبيح محظوراً.',
+                wrongTerms: ['العرف الفاسد المحرم', 'البدعة المخالفة للسنة', 'التشريع الباطل']
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. مولّد بنك الأسئلة الحتمي (1,500 سؤال بنمط "ضع دائرة" فقط)
+     *    يضمن توليد 1,500 سؤال دقيق ومفهرس حسب الوحدات والدروس ومستويات الصعوبة
+     * =========================================================================
+     */
+    function buildQuestionBank1500() {
+      const flatLessons = [];
+      CURRICULUM_UNITS.forEach((unit) => {
+        unit.lessons.forEach((lesson) => {
+          flatLessons.push({
+            unitId: unit.id,
+            unitTitle: unit.title,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title,
+            facts: lesson.facts,
+            concepts: lesson.concepts
+          });
+        });
+      });
+
+      const difficulties = ['سهل', 'متوسط', 'متقدم'];
+      const stems = [
+        'اختر الإجابة الصحيحة بوضع دائرة حول الخيار المناسب: ',
+        'في ضوء دراسة المنهاج المقرر، اختر الخيار الصحيح: ',
+        'حدّد العبارة الصحيحة مما يأتي: ',
+        'أيّ من الخيارات الآتية يُعدّ صحيحاً وفق المقرر الدراسي؟ ',
+        'بالرجوع إلى مضمون الدرس، اختر الإجابة الأدق: '
+      ];
+
+      const bank = [];
+      let counter = 1;
+
+      // مصفوفة مساعدة لتدوير الإجابة الصحيحة بنمط حتمي متوازن بين المواضع الأربعة (0=أ, 1=ب, 2=ج, 3=د)
+      function arrangeFourOptions(correctText, wrongList, positionIndex) {
+        const safeWrong = [
+          wrongList[0] || 'خيار غير صحيح شرعاً',
+          wrongList[1] || 'عبارة تخالف نص الدرس',
+          wrongList[2] || 'حكم لا ينطبق على المسألة'
+        ];
+        const targetPos = ((positionIndex % 4) + 4) % 4;
+        const arranged = new Array(4);
+        arranged[targetPos] = correctText;
+        let wCursor = 0;
+        for (let i = 0; i < 4; i++) {
+          if (i !== targetPos) {
+            arranged[i] = safeWrong[wCursor++];
+          }
+        }
+        return arranged;
+      }
+
+      while (bank.length < 1500) {
+        const idx = bank.length;
+        const lessonEntry = flatLessons[idx % flatLessons.length];
+        const cycle = Math.floor(idx / flatLessons.length);
+        const difficulty = difficulties[(idx + cycle) % difficulties.length];
+        const stem = stems[cycle % stems.length];
+        // تنويع موقع الإجابة الصحيحة بين (أ، ب، ج، د) عبر الأسئلة حتى في حال إيقاف الخلط العشوائي
+        const posSeed = idx + cycle * 3;
+
+        let qObj;
+
+        // التنويع بين أسئلة الحقائق والأحكام، وأسئلة المفاهيم والمصطلحات — جميعها "ضع دائرة" بأربعة خيارات
+        const useConcept = (idx % 3 === 1) && lessonEntry.concepts && lessonEntry.concepts.length > 0;
+
+        if (useConcept) {
+          const concept = lessonEntry.concepts[cycle % lessonEntry.concepts.length];
+          const wrongPool = Array.isArray(concept.wrongTerms) && concept.wrongTerms.length >= 3
+            ? concept.wrongTerms.slice(0, 3)
+            : ['مفهوم غير مطابق للتعريف', 'مصطلح من باب آخر', 'حكم مختلف في الشرع'];
+
+          const tagSuffix = cycle > 0 ? ` (مراجعة ${cycle + 1})` : '';
+          qObj = {
+            id: counter,
+            unitId: lessonEntry.unitId,
+            unitTitle: lessonEntry.unitTitle,
+            lessonId: lessonEntry.lessonId,
+            lessonTitle: lessonEntry.lessonTitle,
+            difficulty,
+            question: `${stem}ما المفهوم أو المصطلح الذي يشير إليه التعريف الآتي: «${concept.def}»؟${tagSuffix}`,
+            options: arrangeFourOptions(concept.term, wrongPool, posSeed),
+            correctAnswerText: concept.term,
+            explanation: `المفهوم الدقيق هو «${concept.term}»؛ لأنه يدل على: ${concept.def} في درس «${lessonEntry.lessonTitle}».`,
+            evidence: (lessonEntry.facts[0] && lessonEntry.facts[0].evidence) ? lessonEntry.facts[0].evidence : ''
+          };
+        } else {
+          const fact = lessonEntry.facts[cycle % lessonEntry.facts.length];
+          const distractors = fact.distractors && fact.distractors.length >= 3
+            ? fact.distractors.slice(0, 3)
+            : ['خيار غير صحيح شرعاً', 'عبارة تخالف نص الدرس', 'حكم لا ينطبق على المسألة'];
+
+          const tagSuffix = cycle > 0 ? ` (سؤال تدريبي ${cycle + 1})` : '';
+          qObj = {
+            id: counter,
+            unitId: lessonEntry.unitId,
+            unitTitle: lessonEntry.unitTitle,
+            lessonId: lessonEntry.lessonId,
+            lessonTitle: lessonEntry.lessonTitle,
+            difficulty,
+            question: `${stem}${fact.q}${tagSuffix}`,
+            options: arrangeFourOptions(fact.a, distractors, posSeed),
+            correctAnswerText: fact.a,
+            explanation: `الإجابة الصحيحة هي: ${fact.a} — وذلك وفق مضمون درس «${lessonEntry.lessonTitle}».`,
+            evidence: fact.evidence || ''
+          };
+        }
+
+        bank.push(qObj);
+        counter++;
+      }
+
+      return bank;
+    }
+
+    const QUESTION_BANK = buildQuestionBank1500();
+
+    /**
+     * =========================================================================
+     * 3. حالة التطبيق والذاكرة المحلية (localStorage)
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      RECORDS: 'islamic11_acad_sem1_records_v1',
+      THEME: 'islamic11_acad_sem1_theme_v1'
+    };
+
+    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+    let appState = {
+      selectedUnitId: 'ALL',
+      selectedLessonId: 'ALL',
+      selectedCount: 20,
+      quiz: null, // { questions, answers, flagged, currentIndex, timerSeconds, remainingSeconds, intervalId, instantFeedback, config }
+      lastResult: null,
+      reviewFilter: 'ALL',
+      bankPage: 1,
+      records: loadRecords()
+    };
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(appState.records));
+      } catch (err) {
+        showToast('تعذر حفظ السجل محلياً بسبب قيود المتصفح', 'warn');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const banner = document.getElementById('toastBanner');
+      const inner = document.getElementById('toastInner');
+      const msgEl = document.getElementById('toastMessage');
+
+      const palette = {
+        info: 'bg-emerald-700 text-white border-emerald-500',
+        success: 'bg-emerald-800 text-white border-emerald-400',
+        warn: 'bg-amber-600 text-white border-amber-400',
+        error: 'bg-rose-700 text-white border-rose-500'
+      };
+
+      inner.className = `px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3 ${palette[type] || palette.info}`;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    }
+
+    /**
+     * =========================================================================
+     * 4. التنقل بين التبويبات والشاشات
+     * =========================================================================
+     */
+    function switchView(viewName) {
+      const views = ['setup', 'quiz', 'result', 'bank', 'records'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-700 dark:text-slate-300 hover:bg-white/80 dark:hover:bg-slate-700/70 cursor-pointer';
+      });
+
+      const activeBtn = document.getElementById(`nav-${viewName === 'result' ? 'quiz' : viewName}`);
+      if (activeBtn) {
+        activeBtn.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm cursor-pointer';
+      }
+
+      if (viewName === 'bank') {
+        renderBankExplorer(appState.bankPage || 1);
+      } else if (viewName === 'records') {
+        renderRecordsView();
+      } else if (viewName === 'quiz' && !appState.quiz) {
+        showToast('لا يوجد اختبار نشط حالياً؛ اختر إعداداتك وابدأ اختباراً جديداً', 'warn');
+        switchView('setup');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. شاشة البداية وتخصيص الاختبار
+     * =========================================================================
+     */
+    function renderUnitCards() {
+      const container = document.getElementById('unitCardsGrid');
+      if (!container) return;
+
+      const allCardSelected = appState.selectedUnitId === 'ALL';
+      let html = `
+        <button type="button" onclick="selectUnitCard('ALL')" class="text-right p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+          allCardSelected
+            ? 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white border-emerald-500 shadow-emerald-glow'
+            : 'bg-emerald-50/70 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border-emerald-200 dark:border-slate-700 hover:border-emerald-400'
+        }">
+          <div class="text-xs font-extrabold ${allCardSelected ? 'text-emerald-100' : 'text-emerald-700 dark:text-emerald-400'}">شامل للفصل الأول</div>
+          <div class="text-sm font-black mt-0.5">جميع الوحدات الدراسية (1–4)</div>
+        </button>
+      `;
+
+      CURRICULUM_UNITS.forEach((unit, idx) => {
+        const isSelected = appState.selectedUnitId === unit.id;
+        html += `
+          <button type="button" onclick="selectUnitCard('${unit.id}')" class="text-right p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+            isSelected
+              ? `bg-gradient-to-br ${unit.badgeColor} text-white border-transparent shadow-lg`
+              : `${unit.lightBg} text-slate-800 dark:text-slate-100 hover:brightness-95`
+          }">
+            <div class="text-[11px] font-extrabold ${isSelected ? 'text-white/90' : 'text-slate-500 dark:text-slate-400'}">الوحدة ${idx + 1} • ${unit.lessons.length} دروس</div>
+            <div class="text-xs sm:text-sm font-black mt-0.5 line-clamp-1">${unit.title.replace(/^الوحدة [^:]+:\s*/, '')}</div>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectUnitCard(unitId) {
+      appState.selectedUnitId = unitId;
+      appState.selectedLessonId = 'ALL';
+      renderUnitCards();
+      populateLessonSelect('lessonSelect', unitId);
+      updateAvailableCountPreview();
+    }
+
+    function populateLessonSelect(selectId, unitId) {
+      const selectEl = document.getElementById(selectId);
+      if (!selectEl) return;
+
+      let optionsHtml = `<option value="ALL">جميع دروس الوحدة المختارة</option>`;
+      const targetUnits = unitId === 'ALL'
+        ? CURRICULUM_UNITS
+        : CURRICULUM_UNITS.filter((u) => u.id === unitId);
+
+      targetUnits.forEach((u) => {
+        u.lessons.forEach((l) => {
+          optionsHtml += `<option value="${l.id}">${l.title}</option>`;
+        });
+      });
+
+      selectEl.innerHTML = optionsHtml;
+      selectEl.value = 'ALL';
+    }
+
+    function onLessonFilterChange() {
+      const el = document.getElementById('lessonSelect');
+      appState.selectedLessonId = el ? el.value : 'ALL';
+      updateAvailableCountPreview();
+    }
+
+    function getFilteredBankQuestions() {
+      const unitId = appState.selectedUnitId;
+      const lessonId = appState.selectedLessonId;
+      const diffEl = document.getElementById('difficultySelect');
+      const diff = diffEl ? diffEl.value : 'ALL';
+
+      return QUESTION_BANK.filter((q) => {
+        if (unitId !== 'ALL' && q.unitId !== unitId) return false;
+        if (lessonId !== 'ALL' && q.lessonId !== lessonId) return false;
+        if (diff !== 'ALL' && q.difficulty !== diff) return false;
+        return true;
+      });
+    }
+
+    function updateAvailableCountPreview() {
+      const pool = getFilteredBankQuestions();
+      const pill = document.getElementById('availableCountPill');
+      if (pill) {
+        pill.textContent = `المتاح في الفلتر: ${pool.length.toLocaleString('ar-EG')} سؤال`;
+      }
+    }
+
+    function pickPresetCount(count) {
+      appState.selectedCount = count;
+      const inputEl = document.getElementById('customQuestionCount');
+      if (inputEl) inputEl.value = count;
+      syncPresetCountButtons();
+    }
+
+    function onCustomCountInput() {
+      const inputEl = document.getElementById('customQuestionCount');
+      const val = parseInt(inputEl.value, 10);
+      if (!Number.isNaN(val) && val > 0) {
+        appState.selectedCount = Math.min(val, 500);
+      }
+      syncPresetCountButtons();
+    }
+
+    function syncPresetCountButtons() {
+      const presets = [10, 20, 30, 50, 100];
+      document.querySelectorAll('.preset-count-btn').forEach((btn) => {
+        const c = parseInt(btn.getAttribute('data-count'), 10);
+        const active = presets.includes(appState.selectedCount) && c === appState.selectedCount;
+        btn.className = active
+          ? 'preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 border-amber-500 shadow-gold-glow'
+          : 'preset-count-btn px-4 py-2.5 rounded-2xl text-sm font-black border-2 transition cursor-pointer bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-emerald-200 dark:border-slate-700 hover:border-emerald-400';
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * =========================================================================
+     * 6. تشغيل وإدارة جلسة الاختبار التفاعلية
+     * =========================================================================
+     */
+    function startQuizSession(customQuestionsList = null, overrideConfig = null) {
+      let selectedQuestions = [];
+      let configSnapshot = overrideConfig;
+
+      if (Array.isArray(customQuestionsList) && customQuestionsList.length > 0) {
+        selectedQuestions = customQuestionsList;
+      } else {
+        const pool = getFilteredBankQuestions();
+        if (pool.length === 0) {
+          showToast('لا توجد أسئلة مطابقة لهذا الفلتر؛ جرّب توسيع الخيارات', 'warn');
+          return;
+        }
+
+        const countInput = document.getElementById('customQuestionCount');
+        let requestedCount = parseInt(countInput ? countInput.value : appState.selectedCount, 10);
+        if (Number.isNaN(requestedCount) || requestedCount < 1) requestedCount = 10;
+        requestedCount = Math.min(requestedCount, pool.length, 500);
+
+        const shuffleOpt = document.getElementById('shuffleOptionsToggle')?.checked ?? true;
+        const instantFeedback = document.getElementById('instantFeedbackToggle')?.checked ?? true;
+        const timerMinutes = parseInt(document.getElementById('timerSelect')?.value || '20', 10);
+
+        const orderedPool = shuffleOpt ? shuffleArray(pool) : pool.slice();
+        const sliced = orderedPool.slice(0, requestedCount);
+
+        selectedQuestions = sliced.map((q) => {
+          const rawOptions = shuffleOpt ? shuffleArray(q.options) : q.options.slice();
+          const correctIdx = rawOptions.findIndex((opt) => opt === q.correctAnswerText);
+          return {
+            ...q,
+            shuffledOptions: rawOptions,
+            correctIndex: correctIdx >= 0 ? correctIdx : 0
+          };
+        });
+
+        configSnapshot = {
+          unitId: appState.selectedUnitId,
+          lessonId: appState.selectedLessonId,
+          difficulty: document.getElementById('difficultySelect')?.value || 'ALL',
+          count: requestedCount,
+          timerMinutes,
+          instantFeedback,
+          shuffleOpt
+        };
+      }
+
+      if (appState.quiz && appState.quiz.intervalId) {
+        clearInterval(appState.quiz.intervalId);
+      }
+
+      const totalSeconds = (configSnapshot.timerMinutes || 0) * 60;
+
+      appState.quiz = {
+        questions: selectedQuestions,
+        answers: new Array(selectedQuestions.length).fill(null),
+        flagged: new Array(selectedQuestions.length).fill(false),
+        currentIndex: 0,
+        timerMinutes: configSnapshot.timerMinutes || 0,
+        remainingSeconds: totalSeconds,
+        instantFeedback: configSnapshot.instantFeedback !== false,
+        config: configSnapshot,
+        startedAt: Date.now(),
+        intervalId: null
+      };
+
+      document.getElementById('activeQuizBadge')?.classList.remove('hidden');
+
+      if (totalSeconds > 0) {
+        updateTimerDisplay();
+        appState.quiz.intervalId = setInterval(() => {
+          if (!appState.quiz) return;
+          appState.quiz.remainingSeconds--;
+          updateTimerDisplay();
+          if (appState.quiz.remainingSeconds <= 0) {
+            clearInterval(appState.quiz.intervalId);
+            showToast('انتهى الوقت المحدد للاختبار؛ تم تسليم إجاباتك تلقائياً', 'warn');
+            finishQuizSession(true);
+          }
+        }, 1000);
+      } else {
+        document.getElementById('quizTimerDisplay').textContent = 'مفتوح';
+      }
+
+      switchView('quiz');
+      renderCurrentQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('quizTimerDisplay');
+      if (!display || !appState.quiz) return;
+      if (appState.quiz.timerMinutes <= 0) {
+        display.textContent = 'مفتوح';
+        return;
+      }
+      const sec = Math.max(0, appState.quiz.remainingSeconds);
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function renderCurrentQuestion() {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+
+      const idx = quiz.currentIndex;
+      const q = quiz.questions[idx];
+      const total = quiz.questions.length;
+
+      document.getElementById('quizProgressText').textContent = `السؤال ${idx + 1} من ${total}`;
+      const answeredCount = quiz.answers.filter((a) => a !== null).length;
+      const flaggedCount = quiz.flagged.filter(Boolean).length;
+
+      document.getElementById('quizAnsweredSummary').textContent = `المجاب: ${answeredCount}`;
+      document.getElementById('quizFlaggedSummary').textContent = `المؤجّل: ${flaggedCount}`;
+
+      const pct = Math.round(((idx + 1) / total) * 100);
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('qUnitBadge').textContent = q.unitTitle;
+      document.getElementById('qLessonBadge').textContent = q.lessonTitle;
+      document.getElementById('qDiffBadge').textContent = `المستوى: ${q.difficulty}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      // تحديث زر التأجيل
+      const flagBtn = document.getElementById('flagQuestionBtn');
+      const isFlagged = !!quiz.flagged[idx];
+      flagBtn.className = isFlagged
+        ? 'px-3.5 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-400 text-slate-950 text-xs font-black transition flex items-center gap-1.5 cursor-pointer shadow-sm'
+        : 'px-3.5 py-1.5 rounded-xl border-2 border-amber-300 dark:border-amber-700 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-black transition flex items-center gap-1.5 cursor-pointer';
+      flagBtn.textContent = isFlagged ? 'مؤجّل للمراجعة ✓' : 'تأجيل للمراجعة';
+
+      // رسم شبكة أرقام الأسئلة
+      const navGrid = document.getElementById('questionNavigatorGrid');
+      navGrid.innerHTML = quiz.questions.map((_, i) => {
+        const isCurrent = i === idx;
+        const isAns = quiz.answers[i] !== null;
+        const isFlg = !!quiz.flagged[i];
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (isCurrent) {
+          cls = 'bg-gradient-to-br from-emerald-600 to-teal-600 text-white border-emerald-700 ring-2 ring-emerald-300';
+        } else if (isFlg) {
+          cls = 'bg-amber-300 text-slate-950 border-amber-400';
+        } else if (isAns) {
+          cls = 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700';
+        }
+
+        return `<button type="button" onclick="jumpToQuestion(${i})" class="w-8 h-8 rounded-xl border text-xs font-black transition cursor-pointer ${cls}">${i + 1}</button>`;
+      }).join('');
+
+      // رسم الخيارات (أ، ب، ج، د) كدوائر تفاعلية ملوّنة
+      const optionsContainer = document.getElementById('optionsListContainer');
+      const selectedOpt = quiz.answers[idx];
+      const hasAnswered = selectedOpt !== null;
+      const showImmediate = quiz.instantFeedback && hasAnswered;
+
+      optionsContainer.innerHTML = '';
+      q.shuffledOptions.forEach((optText, optIdx) => {
+        const letter = ARABIC_LETTERS[optIdx] || String(optIdx + 1);
+        const isChosen = selectedOpt === optIdx;
+        const isCorrectOpt = optIdx === q.correctIndex;
+
+        let cardStyle = 'bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 text-slate-800 dark:text-slate-100';
+        let circleStyle = 'bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-slate-700 dark:to-slate-700 text-emerald-900 dark:text-emerald-200 border-2 border-emerald-400/70';
+
+        if (showImmediate) {
+          if (isCorrectOpt) {
+            cardStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-400/40';
+            circleStyle = 'bg-emerald-600 text-white border-2 border-emerald-700 shadow-sm';
+          } else if (isChosen && !isCorrectOpt) {
+            cardStyle = 'bg-rose-50 dark:bg-rose-950/45 border-rose-500 text-rose-950 dark:text-rose-100 ring-2 ring-rose-400/40';
+            circleStyle = 'bg-rose-600 text-white border-2 border-rose-700 shadow-sm';
+          } else {
+            cardStyle = 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400 opacity-80';
+          }
+        } else if (isChosen) {
+          cardStyle = 'bg-gradient-to-l from-emerald-50 to-amber-50/60 dark:from-emerald-950/50 dark:to-amber-950/20 border-emerald-500 text-slate-950 dark:text-white ring-2 ring-emerald-400/40';
+          circleStyle = 'bg-gradient-to-br from-emerald-600 to-teal-600 text-white border-2 border-emerald-700 shadow-sm';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `option-card w-full text-right p-4 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center gap-3.5 transition cursor-pointer ${cardStyle}`;
+        btn.onclick = () => selectAnswerOption(optIdx);
+        btn.innerHTML = `
+          <span class="option-circle w-9 h-9 rounded-full flex items-center justify-center text-sm font-black shrink-0 ${circleStyle}">${letter}</span>
+          <span class="leading-relaxed flex-1">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // صندوق التغذية الراجعة الفورية مع التفسير والدليل الشرعي
+      const fbBox = document.getElementById('immediateFeedbackBox');
+      if (showImmediate) {
+        const isRight = selectedOpt === q.correctIndex;
+        fbBox.classList.remove('hidden');
+        fbBox.className = isRight
+          ? 'rounded-2xl border-2 border-emerald-400 bg-emerald-50/95 dark:bg-emerald-950/45 text-emerald-950 dark:text-emerald-100 p-4 sm:p-5 space-y-2 fade-in-up'
+          : 'rounded-2xl border-2 border-rose-400 bg-rose-50/95 dark:bg-rose-950/45 text-rose-950 dark:text-rose-100 p-4 sm:p-5 space-y-2 fade-in-up';
+
+        document.getElementById('feedbackStatusTitle').textContent = isRight
+          ? 'إجابة صحيحة وموفّقة!'
+          : 'إجابة غير صحيحة — تعرّف على الصواب والشرح:';
+
+        const correctLetter = ARABIC_LETTERS[q.correctIndex] || (q.correctIndex + 1);
+        document.getElementById('feedbackCorrectLetter').textContent = `الخيار الصحيح: (${correctLetter})`;
+        document.getElementById('feedbackExplanationText').textContent = q.explanation;
+
+        const evBox = document.getElementById('feedbackEvidenceBox');
+        const evText = document.getElementById('feedbackEvidenceText');
+        if (q.evidence) {
+          evBox.classList.remove('hidden');
+          evText.textContent = q.evidence;
+        } else {
+          evBox.classList.add('hidden');
+        }
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      // تحديث أزرار السابق والتالي / إنهاء
+      document.getElementById('prevQuestionBtn').disabled = idx === 0;
+      document.getElementById('prevQuestionBtn').classList.toggle('opacity-40', idx === 0);
+
+      const nextBtn = document.getElementById('nextOrFinishBtn');
+      if (idx === total - 1) {
+        nextBtn.textContent = 'إنهاء وعرض النتيجة';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-xs sm:text-sm shadow-gold-glow transition cursor-pointer';
+      } else {
+        nextBtn.textContent = 'السؤال التالي';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs sm:text-sm shadow-emerald-glow transition cursor-pointer';
+      }
+    }
+
+    function selectAnswerOption(optIdx) {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+      quiz.answers[quiz.currentIndex] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagCurrentQuestion() {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+      quiz.flagged[quiz.currentIndex] = !quiz.flagged[quiz.currentIndex];
+      renderCurrentQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+      const nextIdx = quiz.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < quiz.questions.length) {
+        quiz.currentIndex = nextIdx;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      const quiz = appState.quiz;
+      if (!quiz || idx < 0 || idx >= quiz.questions.length) return;
+      quiz.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function handlePrimaryNextAction() {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+      if (quiz.currentIndex < quiz.questions.length - 1) {
+        quiz.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuizSession(false);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. إنهاء الاختبار وحساب النتيجة وحفظ السجل وتوليد التقرير
+     * =========================================================================
+     */
+    function finishQuizSession(autoSubmitted = false) {
+      const quiz = appState.quiz;
+      if (!quiz) return;
+
+      if (quiz.intervalId) {
+        clearInterval(quiz.intervalId);
+        quiz.intervalId = null;
+      }
+
+      const total = quiz.questions.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let skippedCount = 0;
+
+      const detailedItems = quiz.questions.map((q, idx) => {
+        const chosenIdx = quiz.answers[idx];
+        let status = 'SKIPPED';
+        if (chosenIdx === null || chosenIdx === undefined) {
+          skippedCount++;
+          status = 'SKIPPED';
+        } else if (chosenIdx === q.correctIndex) {
+          correctCount++;
+          status = 'CORRECT';
+        } else {
+          wrongCount++;
+          status = 'WRONG';
+        }
+
+        return {
+          questionObj: q,
+          chosenIndex: chosenIdx,
+          chosenText: chosenIdx !== null && chosenIdx !== undefined ? q.shuffledOptions[chosenIdx] : 'لم يُجب عليه',
+          chosenLetter: chosenIdx !== null && chosenIdx !== undefined ? ARABIC_LETTERS[chosenIdx] : '—',
+          correctText: q.shuffledOptions[q.correctIndex],
+          correctLetter: ARABIC_LETTERS[q.correctIndex],
+          status
+        };
+      });
+
+      const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const elapsedSeconds = Math.max(1, Math.round((Date.now() - quiz.startedAt) / 1000));
+
+      let badgeLabel = 'بداية طيبة — واصل التدريب';
+      if (percentage >= 90) badgeLabel = 'ممتاز بامتياز — إتقان متميز';
+      else if (percentage >= 75) badgeLabel = 'جيد جداً — مستوى متقدم';
+      else if (percentage >= 60) badgeLabel = 'جيد — تحتاج مراجعة بعض النقاط';
+
+      const unitName = quiz.config?.unitId === 'ALL'
+        ? 'جميع الوحدات'
+        : (CURRICULUM_UNITS.find((u) => u.id === quiz.config?.unitId)?.title || 'وحدة مختارة');
+
+      const recordEntry = {
+        id: `rec-${Date.now()}`,
+        dateFormatted: new Date().toLocaleString('ar-JO', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        scopeLabel: unitName,
+        total,
+        correctCount,
+        wrongCount,
+        skippedCount,
+        percentage,
+        badgeLabel,
+        elapsedSeconds
+      };
+
+      appState.records.unshift(recordEntry);
+      if (appState.records.length > 50) {
+        appState.records = appState.records.slice(0, 50);
+      }
+      saveRecords();
+
+      appState.lastResult = {
+        ...recordEntry,
+        items: detailedItems,
+        sourceQuestions: quiz.questions,
+        sourceConfig: quiz.config
+      };
+
+      appState.quiz = null;
+      document.getElementById('activeQuizBadge')?.classList.add('hidden');
+
+      updateDashboardStats();
+      renderResultScreen('ALL');
+      switchView('result');
+
+      if (!autoSubmitted) {
+        showToast('تم احتساب نتيجتك وحفظها في السجل بنجاح', 'success');
+      }
+    }
+
+    function renderResultScreen(filterMode = 'ALL') {
+      const res = appState.lastResult;
+      if (!res) return;
+
+      appState.reviewFilter = filterMode;
+
+      document.getElementById('resultBadgePill').textContent = res.badgeLabel;
+      document.getElementById('resultHeading').textContent = `نسبتك في الاختبار: ${res.percentage}%`;
+      document.getElementById('resultSubtext').textContent = `${res.scopeLabel} • المدة المستغرقة: ${formatDuration(res.elapsedSeconds)}`;
+
+      document.getElementById('resultPercentText').textContent = `${res.percentage}%`;
+      document.getElementById('resultFractionText').textContent = `${res.correctCount} / ${res.total}`;
+
+      document.getElementById('resCorrectCount').textContent = res.correctCount;
+      document.getElementById('resWrongCount').textContent = res.wrongCount;
+      document.getElementById('resSkippedCount').textContent = res.skippedCount;
+
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      const hasWrongOrSkipped = res.items.some((it) => it.status !== 'CORRECT');
+      retryWrongBtn.classList.toggle('hidden', !hasWrongOrSkipped);
+
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        const mode = btn.getAttribute('data-review');
+        const active = mode === filterMode;
+        if (mode === 'ALL') {
+          btn.className = active
+            ? 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600 text-white shadow-sm cursor-pointer'
+            : 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer';
+        } else if (mode === 'WRONG') {
+          btn.className = active
+            ? 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer'
+            : 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300 cursor-pointer';
+        } else {
+          btn.className = active
+            ? 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-teal-600 text-white shadow-sm cursor-pointer'
+            : 'review-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 cursor-pointer';
+        }
+      });
+
+      const listEl = document.getElementById('resultReviewList');
+      const filteredItems = res.items.filter((it) => {
+        if (filterMode === 'WRONG') return it.status !== 'CORRECT';
+        if (filterMode === 'CORRECT') return it.status === 'CORRECT';
+        return true;
+      });
+
+      if (filteredItems.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 font-extrabold text-sm text-center">لا توجد أسئلة ضمن هذا التصفية.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredItems.map((it, i) => {
+        const isOk = it.status === 'CORRECT';
+        const borderCls = isOk
+          ? 'border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20'
+          : 'border-rose-200 dark:border-rose-800/60 bg-rose-50/40 dark:bg-rose-950/20';
+
+        const statusTag = isOk
+          ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-600 text-white">صحيح</span>'
+          : (it.status === 'WRONG'
+            ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-rose-600 text-white">خاطئ</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-500 text-white">غير مجاب</span>');
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border-2 ${borderCls} space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+                ${it.questionObj.unitTitle} • ${it.questionObj.lessonTitle}
+              </div>
+              ${statusTag}
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${i + 1}. ${it.questionObj.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+              <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700">
+                <span class="text-slate-500">إجابتك: </span>
+                <span class="font-black text-slate-900 dark:text-white">(${it.chosenLetter}) ${it.chosenText}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-100/80 dark:bg-emerald-900/50 border border-emerald-300/80 dark:border-emerald-700">
+                <span class="text-emerald-800 dark:text-emerald-300">الإجابة الصحيحة: </span>
+                <span class="font-black text-emerald-950 dark:text-emerald-100">(${it.correctLetter}) ${it.correctText}</span>
+              </div>
+            </div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-300 leading-relaxed pt-1">
+              <span class="text-emerald-700 dark:text-emerald-400 font-black">التوضيح: </span>${it.questionObj.explanation}
+              ${it.questionObj.evidence ? `<div class="mt-1 text-amber-800 dark:text-amber-300 font-extrabold">الدليل: ${it.questionObj.evidence}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setReviewFilter(mode) {
+      renderResultScreen(mode);
+    }
+
+    function retrySameQuiz() {
+      const res = appState.lastResult;
+      if (!res || !Array.isArray(res.sourceQuestions)) return;
+      const reshuffled = res.sourceQuestions.map((q) => {
+        const opts = shuffleArray(q.shuffledOptions || q.options);
+        return {
+          ...q,
+          shuffledOptions: opts,
+          correctIndex: opts.findIndex((o) => o === q.correctAnswerText)
+        };
+      });
+      startQuizSession(reshuffled, res.sourceConfig);
+    }
+
+    function retryOnlyWrongQuestions() {
+      const res = appState.lastResult;
+      if (!res) return;
+      const wrongQs = res.items
+        .filter((it) => it.status !== 'CORRECT')
+        .map((it) => {
+          const base = it.questionObj;
+          const opts = shuffleArray(base.shuffledOptions || base.options);
+          return {
+            ...base,
+            shuffledOptions: opts,
+            correctIndex: opts.findIndex((o) => o === base.correctAnswerText)
+          };
+        });
+
+      if (wrongQs.length === 0) {
+        showToast('لا توجد أسئلة خاطئة في هذه المحاولة', 'info');
+        return;
+      }
+
+      const cfg = {
+        ...(res.sourceConfig || {}),
+        count: wrongQs.length,
+        timerMinutes: res.sourceConfig?.timerMinutes || 15,
+        instantFeedback: true
+      };
+      startQuizSession(wrongQs, cfg);
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      if (m === 0) return `${s} ثانية`;
+      return `${m} دقيقة و ${s} ثانية`;
+    }
+
+    /**
+     * =========================================================================
+     * 8. مستكشف بنك الـ 1,500 سؤال ضع دائرة
+     * =========================================================================
+     */
+    function initBankFilters() {
+      const unitSel = document.getElementById('bankUnitSelect');
+      if (!unitSel) return;
+
+      let html = `<option value="ALL">جميع الوحدات الدراسية (1–4)</option>`;
+      CURRICULUM_UNITS.forEach((u) => {
+        html += `<option value="${u.id}">${u.title}</option>`;
+      });
+      unitSel.innerHTML = html;
+      onBankUnitChange();
+    }
+
+    function onBankUnitChange() {
+      const unitId = document.getElementById('bankUnitSelect')?.value || 'ALL';
+      const lessonSel = document.getElementById('bankLessonSelect');
+      if (!lessonSel) return;
+
+      let html = `<option value="ALL">جميع الدروس</option>`;
+      const units = unitId === 'ALL'
+        ? CURRICULUM_UNITS
+        : CURRICULUM_UNITS.filter((u) => u.id === unitId);
+
+      units.forEach((u) => {
+        u.lessons.forEach((l) => {
+          html += `<option value="${l.id}">${l.title}</option>`;
+        });
+      });
+
+      lessonSel.innerHTML = html;
+      lessonSel.value = 'ALL';
+      renderBankExplorer(1);
+    }
+
+    function renderBankExplorer(page = 1) {
+      appState.bankPage = page;
+      const query = (document.getElementById('bankSearchInput')?.value || '').trim().toLowerCase();
+      const unitId = document.getElementById('bankUnitSelect')?.value || 'ALL';
+      const lessonId = document.getElementById('bankLessonSelect')?.value || 'ALL';
+
+      const filtered = QUESTION_BANK.filter((q) => {
+        if (unitId !== 'ALL' && q.unitId !== unitId) return false;
+        if (lessonId !== 'ALL' && q.lessonId !== lessonId) return false;
+        if (query) {
+          const hay = `${q.question} ${q.options.join(' ')} ${q.lessonTitle} ${q.explanation}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('bankFilteredCountBadge').textContent = `النتائج: ${filtered.length.toLocaleString('ar-EG')} سؤال`;
+
+      const pageSize = 15;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const startIdx = (safePage - 1) * pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+
+      const listEl = document.getElementById('bankQuestionsContainer');
+      if (pageItems.length === 0) {
+        listEl.innerHTML = `<div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center font-extrabold text-slate-600 dark:text-slate-400">لا توجد أسئلة مطابقة لبحثك الحالي.</div>`;
+        document.getElementById('bankPaginationBar').innerHTML = '';
+        return;
+      }
+
+      listEl.innerHTML = pageItems.map((q) => {
+        const optsHtml = q.options.map((opt, oIdx) => {
+          const letter = ARABIC_LETTERS[oIdx];
+          const isRight = opt === q.correctAnswerText;
+          return `
+            <div class="p-2.5 rounded-xl border text-xs font-bold flex items-center gap-2.5 ${
+              isRight
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-950 dark:text-emerald-100'
+                : 'bg-slate-50/80 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+            }">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black shrink-0 ${
+                isRight ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600'
+              }">${letter}</span>
+              <span class="flex-1">${opt}</span>
+              ${isRight ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white">الإجابة الصحيحة</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-emerald-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">سؤال #${q.id}</span>
+                <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">${q.unitTitle} • ${q.lessonTitle}</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">${q.difficulty}</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${q.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+            <div class="text-xs font-bold text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-100 dark:border-slate-800">
+              <span class="text-emerald-700 dark:text-emerald-400 font-black">الشرح: </span>${q.explanation}
+              ${q.evidence ? `<span class="block mt-1 text-amber-800 dark:text-amber-300 font-extrabold">الدليل: ${q.evidence}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // شريط الترقيم
+      const pagEl = document.getElementById('bankPaginationBar');
+      const windowStart = Math.max(1, safePage - 3);
+      const windowEnd = Math.min(totalPages, safePage + 3);
+      let pagHtml = `
+        <button type="button" onclick="renderBankExplorer(${Math.max(1, safePage - 1)})" ${safePage === 1 ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs font-black disabled:opacity-40 cursor-pointer">السابق</button>
+      `;
+      for (let p = windowStart; p <= windowEnd; p++) {
+        pagHtml += `
+          <button type="button" onclick="renderBankExplorer(${p})" class="w-9 h-9 rounded-xl text-xs font-black transition cursor-pointer ${
+            p === safePage
+              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm'
+              : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+          }">${p}</button>
+        `;
+      }
+      pagHtml += `
+        <button type="button" onclick="renderBankExplorer(${Math.min(totalPages, safePage + 1)})" ${safePage === totalPages ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs font-black disabled:opacity-40 cursor-pointer">التالي</button>
+        <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400 mr-2">صفحة ${safePage} من ${totalPages}</span>
+      `;
+      pagEl.innerHTML = pagHtml;
+    }
+
+    /**
+     * =========================================================================
+     * 9. سجل النتائج المحفوظ محلياً وتحديث إحصاءات الواجهة
+     * =========================================================================
+     */
+    function updateDashboardStats() {
+      const recs = appState.records;
+      const countEl = document.getElementById('statAttemptsCount');
+      const avgEl = document.getElementById('statAvgScore');
+      const sidebarBody = document.getElementById('sidebarLastAttemptBody');
+
+      if (countEl) countEl.textContent = recs.length;
+
+      if (recs.length === 0) {
+        if (avgEl) avgEl.textContent = '0%';
+        if (sidebarBody) {
+          sidebarBody.textContent = 'لم تقم بأي اختبار بعد. اختر إعداداتك واضغط «ابدأ الاختبار الآن» لتسجيل أول نتيجة.';
+        }
+        return;
+      }
+
+      const sumPct = recs.reduce((acc, r) => acc + (Number(r.percentage) || 0), 0);
+      const avg = Math.round(sumPct / recs.length);
+      if (avgEl) avgEl.textContent = `${avg}%`;
+
+      const latest = recs[0];
+      if (sidebarBody) {
+        sidebarBody.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-lg font-black text-amber-300">${latest.percentage}%</span>
+            <span class="text-xs text-emerald-200">${latest.dateFormatted}</span>
+          </div>
+          <div class="text-xs text-emerald-100">${latest.scopeLabel} • (${latest.correctCount}/${latest.total} صحيح)</div>
+        `;
+      }
+    }
+
+    function renderRecordsView() {
+      const container = document.getElementById('recordsListContainer');
+      if (!container) return;
+
+      if (appState.records.length === 0) {
+        container.innerHTML = `<div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center text-sm font-extrabold text-slate-600 dark:text-slate-400">لا توجد محاولات محفوظة بعد. ابدأ اختباراً ليتم تسجيل نتيجتك هنا تلقائياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.records.map((rec, index) => `
+        <div class="p-4 rounded-2xl border-2 border-emerald-100 dark:border-slate-800 bg-gradient-to-l from-emerald-50/50 via-white to-amber-50/40 dark:from-emerald-950/20 dark:via-slate-900 dark:to-amber-950/15 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-600 text-white">#${appState.records.length - index}</span>
+              <span class="text-sm font-black text-slate-900 dark:text-white">${rec.scopeLabel}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">${rec.badgeLabel}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              ${rec.dateFormatted} • صحيح: ${rec.correctCount} • خاطئ: ${rec.wrongCount} • متروك: ${rec.skippedCount}
+            </div>
+          </div>
+
+          <div class="px-4 py-2 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white font-black text-lg shadow-sm">
+            ${rec.percentage}%
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearSavedRecords() {
+      appState.records = [];
+      saveRecords();
+      updateDashboardStats();
+      renderRecordsView();
+      showToast('تم مسح سجل النتائج المحفوظ على هذا الجهاز', 'info');
+    }
+
+    /**
+     * =========================================================================
+     * 10. التهيئة الأولية عند تحميل الصفحة
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderUnitCards();
+      populateLessonSelect('lessonSelect', 'ALL');
+      syncPresetCountButtons();
+      updateAvailableCountPreview();
+      initBankFilters();
+      updateDashboardStats();
+    });
+  </script>
+</body>
+</html>
